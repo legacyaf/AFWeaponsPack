@@ -126,6 +126,7 @@ BODY_BONE = None
 # reticle and lens glass. ((four corners in the working frame, four (u, v), texture, rvmat, highest
 # resolution LOD that gets it), ...). They are written last in the LOD, both ways round, because
 # they are see-through and must be drawn after the solid faces.
+# A sixth item, if given, is a tuple of named selections the face is put in (a red dot the script lights).
 RAW_QUADS = ()
 
 # Texture space per part, relative to 1.0. More for what sits in front of the player's eyes
@@ -1602,9 +1603,13 @@ def export(bake=True, tex_size=TEX_SIZE):
     for res, ob in visual + [(LOD_VIEW_PILOT, lod1)]:
         nsets = len(texture_sets())
         lod = lod_from_mesh(ob, res, [set_texture(k) for k in range(nsets)], [set_rvmat(k) for k in range(nsets)])
-        for corners, uvs, texture, material, max_res in RAW_QUADS:
+        for quad in RAW_QUADS:
+            corners, uvs, texture, material, max_res = quad[:5]
             if res <= max_res or res == LOD_VIEW_PILOT:
+                np0, nf0 = len(lod.points), len(lod.faces)
                 lod.add_quad([P(M @ Vector(c)) for c in corners], uvs, texture, material)
+                for name in (quad[5] if len(quad) > 5 else ()):      # optional: named selections for the face
+                    lod.select(name, range(np0, len(lod.points)), range(nf0, len(lod.faces)))
         for path, origin, up, direction, extra, index in proxies:
             lod.add_proxy(path, origin, up, direction, extra, index)
         lods.append(lod)

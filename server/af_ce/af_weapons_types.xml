@@ -237,6 +237,22 @@
         <value name="Tier3"/>
         <value name="Tier4"/>
     </type>
+    <!-- AF IR red dot sight: fits rails, receiver tops, AK side rails and the AF StG 44. It needs a 9 V
+         battery (vanilla Battery9V). Rare, military, top tiers. -->
+    <type name="AF_IRDotOptic">
+        <nominal>4</nominal>
+        <lifetime>28800</lifetime>
+        <restock>3600</restock>
+        <min>2</min>
+        <quantmin>-1</quantmin>
+        <quantmax>-1</quantmax>
+        <cost>100</cost>
+        <flags count_in_cargo="0" count_in_hoarder="0" count_in_map="1" count_in_player="0" crafted="0" deloot="0"/>
+        <category name="weapons"/>
+        <usage name="Military"/>
+        <value name="Tier3"/>
+        <value name="Tier4"/>
+    </type>
     <!-- AF Vampir night scope: fits only the AF StG 44. Very rare, military, top tier. It needs a 9 V
          battery (vanilla Battery9V). -->
     <type name="AF_VampirOptic">

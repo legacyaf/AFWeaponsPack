@@ -23,7 +23,7 @@ class CfgPatches
 {
 	class AF_Weapons
 	{
-		units[] = {"AF_WeaponRepairKit", "AF_ZF4Optic", "AF_VampirOptic", "AF_M107Scope", "AF_PeaceKeeperStock"};
+		units[] = {"AF_WeaponRepairKit", "AF_ZF4Optic", "AF_VampirOptic", "AF_IRDotOptic", "AF_M107Scope", "AF_PeaceKeeperStock"};
 		weapons[] = {"AF7_Vanguard", "AF7_Vanguard_Gold", "AFM41_Pathfinder", "AFM41_Pathfinder_Gold", "AF_MP40", "AF_MP40_Gold", "AF_P08", "AF_P08_Gold", "AF_StG44", "AF_StG44_Gold", "AF_M107A1", "AF_PeaceKeeper"};
 		requiredVersion = 0.1;
 		requiredAddons[] = {"DZ_Data", "DZ_Scripts", "DZ_Weapons_Firearms", "DZ_Weapons_Firearms_M4", "DZ_Weapons_Firearms_FAL", "DZ_Weapons_Firearms_MosinNagant", "DZ_Weapons_Firearms_UMP", "DZ_Weapons_Firearms_MP5", "DZ_Weapons_Magazines", "DZ_Pistols", "DZ_Pistols_p1", "DZ_Gear_Tools", "DZ_Weapons_Firearms_AKM", "DZ_Weapons_Optics", "DZ_Weapons_Firearms_SVD", "DZ_Weapons_Projectiles", "DZ_Weapons_Ammunition", "DZ_Weapons_Firearms_SCARH", "DZ_Weapons_Supports"};
@@ -818,6 +818,48 @@ class CfgVehicles
 			PPMaskProperties[] = {0.5, 0.5, 0.35, 0.05};
 			PPLensProperties[] = {0.5, 0.15, 0, 0};
 			PPBlurProperties = 0.2;
+		};
+	};
+
+	// AF IR red dot sight: one sight for every weapon with an optics mount (rails, receiver tops, AK
+	// side rails, the AF StG 44). It inherits the vanilla tube red dot (M68Optic): its 1x view, its
+	// battery and the power it draws. Its own: the model, which holds the sight on three mounts and
+	// shows the one for the slot it is in, the red dot, and night vision through the sight at night
+	// (AF_IRDotOptic.c, AF_IRDotCamera.c).
+	class M68Optic;
+	class AF_IRDotOptic: M68Optic
+	{
+		scope = 2;
+		displayName = "AF IR Red Dot Sight";
+		descriptionShort = "A compact red dot sight with an infrared illuminator. By day it is a plain red dot; at night the view through it is night vision. It needs a 9 V battery. Its mount adapts: it fits rails, receiver tops, AK side rails and the AF StG 44.";
+		model = "\AF_Weapons\afoptics\afirdot.p3d";
+		weight = 350;
+		itemSize[] = {2, 1};
+		inventorySlot[] = {"weaponOptics", "weaponOpticsAK", "weaponOpticsMosin", "weaponOpticsHunting", "weaponOpticsAFStG"};
+		NVOptic = 1;
+		// dot_rail, dot_ak, dot_stg (indices 1 to 3): the clear face in each tube that the script lights.
+		hiddenSelections[] = {"camo", "dot_rail", "dot_ak", "dot_stg"};
+		hiddenSelectionsTextures[] = {"AF_Weapons\afoptics\data\afirdot_co.paa", "dz\weapons\attachments\data\scope_alpha_clear_ca.paa", "dz\weapons\attachments\data\scope_alpha_clear_ca.paa", "dz\weapons\attachments\data\scope_alpha_clear_ca.paa"};
+		hiddenSelectionsMaterials[] = {"AF_Weapons\afoptics\data\afirdot.rvmat", "dz\weapons\attachments\optics\data\forceddiffuse.rvmat", "dz\weapons\attachments\optics\data\forceddiffuse.rvmat", "dz\weapons\attachments\optics\data\forceddiffuse.rvmat"};
+		// The three sights in the model; the script shows one (SetSimpleHiddenSelectionState).
+		simpleHiddenSelections[] = {"hide_rail", "hide_ak", "hide_stg"};
+		class DamageSystem
+		{
+			class GlobalHealth
+			{
+				class Health
+				{
+					hitpoints = 50;
+					healthLevels[] =
+					{
+						{1.0, {"AF_Weapons\afoptics\data\afirdot.rvmat"}},
+						{0.7, {"AF_Weapons\afoptics\data\afirdot.rvmat"}},
+						{0.5, {"AF_Weapons\afoptics\data\afirdot_damage.rvmat"}},
+						{0.3, {"AF_Weapons\afoptics\data\afirdot_damage.rvmat"}},
+						{0.0, {"AF_Weapons\afoptics\data\afirdot_destruct.rvmat"}}
+					};
+				};
+			};
 		};
 	};
 

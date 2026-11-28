@@ -101,6 +101,17 @@ A modern 7.62 battle rifle with its own model, textures and stock.
 
 Class names: [b]AF_PeaceKeeper[/b] and the stock [b]AF_PeaceKeeperStock[/b]
 
+[h1]AF IR Red Dot Sight[/h1]
+A compact red dot sight with its own model, for almost every weapon.
+
+[list]
+[*][b]Universal mount:[/b] it fits rails, bolt-action receiver tops, AK side rails and the AF StG 44. The mount changes to suit the weapon it is put on.
+[*][b]Night vision:[/b] by day a plain red dot; at night the view through it is night vision.
+[*]It needs a 9 V battery.
+[/list]
+
+Class name: [b]AF_IRDotOptic[/b]
+
 [h1]Server settings[/h1]
 Server owners tune the pack in one file, [b]AF_WeaponsPack.json[/b], which the server writes into its profiles folder on first start.
 

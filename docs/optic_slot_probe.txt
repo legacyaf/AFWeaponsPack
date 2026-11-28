@@ -1,0 +1,258 @@
+﻿M4A1 + M68Optic slot weaponOptics
+M4A1 + M68Optic weapon mem eye = 0.256976, 0.135307, -2.07277e-06
+M4A1 + M68Optic weapon mem usti hlavne = -0.419763, 0.0656616, 5.95519e-05
+M4A1 + M68Optic weapon mem konec hlavne = -0.0117944, 0.0656616, 5.95519e-05
+M4A1 + M68Optic optic origin = 0.0288086, 0.098999, 0
+M4A1 + M68Optic optic x axis = 0, 1, 0
+M4A1 + M68Optic optic y axis = 1, 0, 0
+M4A1 + M68Optic optic z axis = 0, 0, -1
+M4A1 + M68Optic optic mem eyeScope = 0.039, 0.172938, 0 | in weapon 0.20166, 0.138, 0
+M4A1 + M68Optic optic mem cameraDir = 0.039, 0, 0 | in weapon 0.0288086, 0.138, 0
+M4A1 + M68Optic GetCameraPoint pos 0.039, 0.172938, 0 dir 0, -1, 0 zoomInit 0.5236 allowsDOF true
+M4A1 + M68Optic optic box -0.0154627, -0.109111, -0.51015 .. 0.0953033, 0.198579, 0.082459
+M4A1 + M68Optic weapon box -0.879171, -0.213439, -0.274823 .. 0.862884, 0.575512, 0.616213
+M4A1 + ReflexOptic slot weaponOptics
+M4A1 + ReflexOptic weapon mem eye = 0.256976, 0.135307, -2.07277e-06
+M4A1 + ReflexOptic weapon mem usti hlavne = -0.419763, 0.0656616, 5.95519e-05
+M4A1 + ReflexOptic weapon mem konec hlavne = -0.0117944, 0.0656616, 5.95519e-05
+M4A1 + ReflexOptic optic origin = 0.0288086, 0.098999, 0
+M4A1 + ReflexOptic optic x axis = 0, 1, 0
+M4A1 + ReflexOptic optic y axis = 1, 0, 0
+M4A1 + ReflexOptic optic z axis = 0, 0, -1
+M4A1 + ReflexOptic optic mem eyeScope = 0.0383168, 0.218908, 1.11331e-05 | in weapon 0.247559, 0.137329, 0
+M4A1 + ReflexOptic optic mem cameraDir = 0.0383168, 0, 1.11331e-05 | in weapon 0.0288086, 0.137329, 0
+M4A1 + ReflexOptic GetCameraPoint pos 0.0383168, 0.218908, 1.11331e-05 dir 0, -1, 0 zoomInit 0.5236 allowsDOF true
+M4A1 + ReflexOptic optic box -0.011485, -0.0446338, -0.159488 .. 0.0573144, 0.218908, 0.0237073
+M4A1 + ReflexOptic weapon box -0.879171, -0.213439, -0.274823 .. 0.862884, 0.575512, 0.616213
+AKM + KobraOptic slot weaponOpticsAK
+AKM + KobraOptic weapon mem eye = 0.23, 0.15, -0.01
+AKM + KobraOptic weapon mem usti hlavne = -0.43314, 0.0975506, -0.0101947
+AKM + KobraOptic weapon mem konec hlavne = -0.0251715, 0.0975506, -0.0101947
+AKM + KobraOptic optic origin = 0.065918, 0.101532, -0.0185547
+AKM + KobraOptic optic x axis = 0, 1, 0
+AKM + KobraOptic optic y axis = 1, 0, 0
+AKM + KobraOptic optic z axis = 0, 0, -1
+AKM + KobraOptic optic mem eyeScope = 0.0697147, 0.161804, -0.00921241 | in weapon 0.227539, 0.171234, -0.00976563
+AKM + KobraOptic optic mem cameraDir = 0.0697147, 0, -0.00921241 | in weapon 0.065918, 0.171234, -0.00976563
+AKM + KobraOptic GetCameraPoint pos 0.0697147, 0.161804, -0.00921241 dir 0, -1, 0 zoomInit 0.5236 allowsDOF true
+AKM + KobraOptic optic box -0.0581629, -0.110997, -0.42272 .. 0.0980876, 0.161804, 0.0352323
+AKM + KobraOptic weapon box -2.54523, -0.359516, -1.20114 .. 1.81909, 0.626272, 1.07976
+AK74 + KobraOptic slot weaponOpticsAK
+AK74 + KobraOptic weapon mem eye = 0.23, 0.147444, -0.01
+AK74 + KobraOptic weapon mem usti hlavne = -0.43314, 0.0975506, -0.0101947
+AK74 + KobraOptic weapon mem konec hlavne = -0.0251715, 0.0975506, -0.0101947
+AK74 + KobraOptic optic origin = 0.065918, 0.101532, -0.0185547
+AK74 + KobraOptic optic x axis = 0, 1, 0
+AK74 + KobraOptic optic y axis = 1, 0, 0
+AK74 + KobraOptic optic z axis = 0, 0, -1
+AK74 + KobraOptic optic mem eyeScope = 0.0697147, 0.161804, -0.00921241 | in weapon 0.227539, 0.171234, -0.00976563
+AK74 + KobraOptic optic mem cameraDir = 0.0697147, 0, -0.00921241 | in weapon 0.065918, 0.171234, -0.00976563
+AK74 + KobraOptic GetCameraPoint pos 0.0697147, 0.161804, -0.00921241 dir 0, -1, 0 zoomInit 0.5236 allowsDOF true
+AK74 + KobraOptic optic box -0.0581629, -0.110997, -0.42272 .. 0.0980876, 0.161804, 0.0352323
+AK74 + KobraOptic weapon box -2.62017, -0.359516, -1.20936 .. 1.83538, 0.626272, 1.18974
+AK101 + KobraOptic slot weaponOpticsAK
+AK101 + KobraOptic weapon mem eye = 0.23, 0.147444, -0.01
+AK101 + KobraOptic weapon mem usti hlavne = -0.43314, 0.0975506, -0.0101947
+AK101 + KobraOptic weapon mem konec hlavne = -0.0251715, 0.0975506, -0.0101947
+AK101 + KobraOptic optic origin = 0.065918, 0.101532, -0.0185547
+AK101 + KobraOptic optic x axis = 0, 1, 0
+AK101 + KobraOptic optic y axis = 1, 0, 0
+AK101 + KobraOptic optic z axis = 0, 0, -1
+AK101 + KobraOptic optic mem eyeScope = 0.0697147, 0.161804, -0.00921241 | in weapon 0.227539, 0.171234, -0.00976563
+AK101 + KobraOptic optic mem cameraDir = 0.0697147, 0, -0.00921241 | in weapon 0.065918, 0.171234, -0.00976563
+AK101 + KobraOptic GetCameraPoint pos 0.0697147, 0.161804, -0.00921241 dir 0, -1, 0 zoomInit 0.5236 allowsDOF true
+AK101 + KobraOptic optic box -0.0581629, -0.110997, -0.42272 .. 0.0980876, 0.161804, 0.0352323
+AK101 + KobraOptic weapon box -2.62017, -0.359516, -1.20936 .. 1.83538, 0.626272, 1.18974
+Mosin9130 + PUScopeOptic slot weaponOpticsMosin
+Mosin9130 + PUScopeOptic weapon mem eye = 0.158249, 0.137653, -3.46783e-06
+Mosin9130 + PUScopeOptic weapon mem usti hlavne = -0.830494, 0.116082, -4.23638e-07
+Mosin9130 + PUScopeOptic weapon mem konec hlavne = -0.422525, 0.116082, -4.23638e-07
+Mosin9130 + PUScopeOptic optic origin = -0.00927734, 0.124512, 0
+Mosin9130 + PUScopeOptic optic x axis = 0, 1, 0
+Mosin9130 + PUScopeOptic optic y axis = 1, 0, 0
+Mosin9130 + PUScopeOptic optic z axis = 0, 0, -1
+Mosin9130 + PUScopeOptic optic mem eyeScope = 0.042195, 0.272746, -9.07856e-07 | in weapon 0.263672, 0.166718, 0
+Mosin9130 + PUScopeOptic optic mem cameraDir = 0.042195, 0, -9.07856e-07 | in weapon -0.00927734, 0.166718, 0
+Mosin9130 + PUScopeOptic GetCameraPoint pos 0.042195, 0.272746, -9.07856e-07 dir 0, -1, 0 zoomInit 0.112171 allowsDOF false
+Mosin9130 + PUScopeOptic optic box -0.0286648, -0.115022, -0.441651 .. 0.0891463, 0.307998, 0.103258
+Mosin9130 + PUScopeOptic weapon box -1.42123, -0.600752, -1.3315 .. 1.33439, 0.642037, 0.873469
+SKS + PUScopeOptic slot weaponOpticsMosin
+SKS + PUScopeOptic weapon mem eye = 0.210835, 0.14628, -6e-06
+SKS + PUScopeOptic weapon mem usti hlavne = -0.723024, 0.116858, 0.000979206
+SKS + PUScopeOptic weapon mem konec hlavne = -0.136025, 0.116858, 0.000979206
+SKS + PUScopeOptic optic origin = 0.0600586, 0.123138, 0
+SKS + PUScopeOptic optic x axis = 0, 1, 0
+SKS + PUScopeOptic optic y axis = 1, 0, 0
+SKS + PUScopeOptic optic z axis = 0, 0, -1
+SKS + PUScopeOptic optic mem eyeScope = 0.042195, 0.272746, -9.07856e-07 | in weapon 0.333008, 0.165344, 0
+SKS + PUScopeOptic optic mem cameraDir = 0.042195, 0, -9.07856e-07 | in weapon 0.0600586, 0.165344, 0
+SKS + PUScopeOptic GetCameraPoint pos 0.042195, 0.272746, -9.07856e-07 dir 0, -1, 0 zoomInit 0.112171 allowsDOF false
+SKS + PUScopeOptic optic box -0.0286648, -0.115022, -0.441651 .. 0.0891463, 0.307998, 0.103258
+SKS + PUScopeOptic weapon box -1.12932, -0.0628018, -0.272714 .. 0.583429, 0.272605, 0.606147
+FNX45 + FNP45_MRDSOptic slot pistolOptics
+FNX45 + FNP45_MRDSOptic weapon mem eye = 0.302358, 0.0856038, 0.0002
+FNX45 + FNP45_MRDSOptic weapon mem usti hlavne = -0.218842, 0.0649952, 0.000201369
+FNX45 + FNP45_MRDSOptic weapon mem konec hlavne = -0.0962875, 0.0649952, 0.000201369
+FNX45 + FNP45_MRDSOptic optic origin = -0.0644531, 0.0764771, 0
+FNX45 + FNP45_MRDSOptic optic x axis = 0, 1, 0
+FNX45 + FNP45_MRDSOptic optic y axis = 1, 0, 0
+FNX45 + FNP45_MRDSOptic optic z axis = 0, 0, -1
+FNX45 + FNP45_MRDSOptic optic mem eyeScope = 0.015, 0.352189, 0 | in weapon 0.287598, 0.0914917, 0
+FNX45 + FNP45_MRDSOptic optic mem cameraDir = 0.015, 0, 0 | in weapon -0.0644531, 0.0914917, 0
+FNX45 + FNP45_MRDSOptic GetCameraPoint pos 0.015, 0.352189, 0 dir 0, -1, 0 zoomInit 0.5236 allowsDOF true
+FNX45 + FNP45_MRDSOptic optic box -0.00508443, -0.0314811, -0.37099 .. 0.0281321, 0.352189, 0.0173234
+FNX45 + FNP45_MRDSOptic weapon box -0.490138, -0.326122, -0.319884 .. 1.90986, 2.2175, 1.12009
+Winchester70 + HuntingOptic slot weaponOpticsHunting
+Winchester70 + HuntingOptic weapon mem eye = 0.164048, 0.13723, 0.000155052
+Winchester70 + HuntingOptic weapon mem usti hlavne = -0.830494, 0.115839, 5.95519e-05
+Winchester70 + HuntingOptic weapon mem konec hlavne = -0.422525, 0.115839, 5.95519e-05
+Winchester70 + HuntingOptic optic origin = -0.050293, 0.124207, 0
+Winchester70 + HuntingOptic optic x axis = 0, 1, 0
+Winchester70 + HuntingOptic optic y axis = 1, 0, 0
+Winchester70 + HuntingOptic optic z axis = 0, 0, -1
+Winchester70 + HuntingOptic optic mem eyeScope = 0.033, 0.2, 0 | in weapon 0.149902, 0.157196, 0
+Winchester70 + HuntingOptic optic mem cameraDir = 0.033, -1, 0 | in weapon -1.05029, 0.157196, 0
+Winchester70 + HuntingOptic optic mem eyeScope_temp = 0.033, -0.00607109, 0 | in weapon -0.0561523, 0.157196, 0
+Winchester70 + HuntingOptic GetCameraPoint pos 0.033, 0.2, 0 dir 0, -1, 0 zoomInit 0.09815 allowsDOF false
+Winchester70 + HuntingOptic optic box -0.0115748, -1.12, -0.400854 .. 0.0814599, 0.32, 0.0798282
+Winchester70 + HuntingOptic weapon box -0.95848, -0.600588, -1.31343 .. 0.550748, 0.632372, 0.677256
+UMP45 + M68Optic slot weaponOptics
+UMP45 + M68Optic weapon mem eye = 0.274135, 0.136375, -2.07277e-06
+UMP45 + M68Optic weapon mem usti hlavne = -0.272307, 0.0724236, 6.74844e-06
+UMP45 + M68Optic weapon mem konec hlavne = -0.0752212, 0.0724236, 6.74844e-06
+UMP45 + M68Optic optic origin = 0.0234375, 0.125549, 0
+UMP45 + M68Optic optic x axis = 0, 1, 0
+UMP45 + M68Optic optic y axis = 1, 0, 0
+UMP45 + M68Optic optic z axis = 0, 0, -1
+UMP45 + M68Optic optic mem eyeScope = 0.039, 0.172938, 0 | in weapon 0.196289, 0.164551, 0
+UMP45 + M68Optic optic mem cameraDir = 0.039, 0, 0 | in weapon 0.0234375, 0.164551, 0
+UMP45 + M68Optic GetCameraPoint pos 0.039, 0.172938, 0 dir 0, -1, 0 zoomInit 0.5236 allowsDOF true
+UMP45 + M68Optic optic box -0.0154627, -0.109111, -0.51015 .. 0.0953033, 0.198579, 0.082459
+UMP45 + M68Optic weapon box -0.417684, -0.248357, -0.263006 .. 0.500043, 0.603435, 0.486222
+MP5K + M68Optic slot weaponOptics
+MP5K + M68Optic weapon mem eye = 0.29619, 0.120853, -2.07277e-06
+MP5K + M68Optic weapon mem usti hlavne = -0.185861, 0.0659432, 6.74844e-06
+MP5K + M68Optic weapon mem konec hlavne = -0.0428428, 0.0659432, 6.74844e-06
+MP5K + M68Optic optic origin = 0.00634766, 0.109619, 0
+MP5K + M68Optic optic x axis = 0, 1, 0
+MP5K + M68Optic optic y axis = 1, 0, 0
+MP5K + M68Optic optic z axis = 0, 0, -1
+MP5K + M68Optic optic mem eyeScope = 0.039, 0.172938, 0 | in weapon 0.179199, 0.148621, 0
+MP5K + M68Optic optic mem cameraDir = 0.039, 0, 0 | in weapon 0.00634766, 0.148621, 0
+MP5K + M68Optic GetCameraPoint pos 0.039, 0.172938, 0 dir 0, -1, 0 zoomInit 0.5236 allowsDOF true
+MP5K + M68Optic optic box -0.0154627, -0.109111, -0.51015 .. 0.0953033, 0.198579, 0.082459
+MP5K + M68Optic weapon box -0.476926, -0.367152, -0.320009 .. 1.92307, 0.544987, 1.1201
+FAL + M68Optic slot weaponOptics
+FAL + M68Optic weapon mem eye = 0.271, 0.130595, 0
+FAL + M68Optic weapon mem usti hlavne = -0.670687, 0.077512, -6.89206e-05
+FAL + M68Optic weapon mem konec hlavne = -0.182597, 0.077512, -6.89206e-05
+FAL + M68Optic optic origin = 0.0454102, 0.123993, 0
+FAL + M68Optic optic x axis = 0, 1, 0
+FAL + M68Optic optic y axis = 1, 0, 0
+FAL + M68Optic optic z axis = 0, 0, -1
+FAL + M68Optic optic mem eyeScope = 0.039, 0.172938, 0 | in weapon 0.218262, 0.162994, 0
+FAL + M68Optic optic mem cameraDir = 0.039, 0, 0 | in weapon 0.0454102, 0.162994, 0
+FAL + M68Optic GetCameraPoint pos 0.039, 0.172938, 0 dir 0, -1, 0 zoomInit 0.5236 allowsDOF true
+FAL + M68Optic optic box -0.0154627, -0.109111, -0.51015 .. 0.0953033, 0.198579, 0.082459
+FAL + M68Optic weapon box -0.910602, -0.175673, -0.265821 .. 0.815055, 0.593164, 0.523514
+SCARH + M68Optic slot weaponOptics
+SCARH + M68Optic weapon mem eye = 0.147, 0.172, 0
+SCARH + M68Optic weapon mem usti hlavne = -0.542261, 0.088744, -5.59528e-05
+SCARH + M68Optic weapon mem konec hlavne = -0.0741236, 0.0887527, -5.59528e-05
+SCARH + M68Optic optic origin = 0.0161133, 0.1362, 0
+SCARH + M68Optic optic x axis = 0, 1, 0
+SCARH + M68Optic optic y axis = 1, 0, 0
+SCARH + M68Optic optic z axis = 0, 0, -1
+SCARH + M68Optic optic mem eyeScope = 0.039, 0.172938, 0 | in weapon 0.188965, 0.175201, 0
+SCARH + M68Optic optic mem cameraDir = 0.039, 0, 0 | in weapon 0.0161133, 0.175201, 0
+SCARH + M68Optic GetCameraPoint pos 0.039, 0.172938, 0 dir 0, -1, 0 zoomInit 0.5236 allowsDOF true
+SCARH + M68Optic optic box -0.0154627, -0.109111, -0.51015 .. 0.0953033, 0.198579, 0.082459
+SCARH + M68Optic weapon box -0.849198, -0.403222, -1.20308 .. 2.57538, 2.37819, 1.2309
+SVD + PSO1Optic slot weaponOpticsAK
+SVD + PSO1Optic weapon mem eye = 0.273859, 0.139018, 3.88051e-11
+SVD + PSO1Optic weapon mem usti hlavne = -0.802952, 0.100512, -6.89206e-05
+SVD + PSO1Optic weapon mem konec hlavne = -0.125597, 0.100512, -6.89206e-05
+SVD + PSO1Optic optic origin = 0.0253906, 0.106201, -0.00488281
+SVD + PSO1Optic optic x axis = 0, 1, 0
+SVD + PSO1Optic optic y axis = 1, 0, 0
+SVD + PSO1Optic optic z axis = 0, 0, -1
+SVD + PSO1Optic optic mem eyeScope = 0.0695105, 0.326255, 0.00418956 | in weapon 0.351563, 0.17572, -0.00878906
+SVD + PSO1Optic optic mem cameraDir = 0.0695105, -0.823472, 0.00418956 | in weapon -0.797852, 0.17572, -0.00878906
+SVD + PSO1Optic GetCameraPoint pos 0.0695105, 0.326255, 0.00418956 dir 0, -1, 0 zoomInit 0.122688 allowsDOF false
+SVD + PSO1Optic optic box -0.061955, -0.938445, -0.540519 .. 0.13504, 0.441228, 0.106651
+SVD + PSO1Optic weapon box -0.94134, -0.101573, -0.422993 .. 0.549376, 0.597206, 2.19424
+VSS + PSO1Optic slot weaponOpticsAK
+VSS + PSO1Optic weapon mem eye = 0.181656, 0.124454, 1.49696e-07
+VSS + PSO1Optic weapon mem usti hlavne = -0.497825, 0.0878236, 6.74844e-06
+VSS + PSO1Optic weapon mem konec hlavne = -0.0752212, 0.0878236, 6.74844e-06
+VSS + PSO1Optic optic origin = 0, 0.101074, -0.00488281
+VSS + PSO1Optic optic x axis = 0, 1, 0
+VSS + PSO1Optic optic y axis = 1, 0, 0
+VSS + PSO1Optic optic z axis = 0, 0, -1
+VSS + PSO1Optic optic mem eyeScope = 0.0695105, 0.326255, 0.00418956 | in weapon 0.326172, 0.170593, -0.00878906
+VSS + PSO1Optic optic mem cameraDir = 0.0695105, -0.823472, 0.00418956 | in weapon -0.823242, 0.170593, -0.00878906
+VSS + PSO1Optic GetCameraPoint pos 0.0695105, 0.326255, 0.00418956 dir 0, -1, 0 zoomInit 0.122688 allowsDOF false
+VSS + PSO1Optic optic box -0.061955, -0.938445, -0.540519 .. 0.13504, 0.441228, 0.106651
+VSS + PSO1Optic weapon box -0.598019, -0.0999195, -0.270188 .. 0.512752, 0.473455, 0.572073
+AF7_Vanguard + M68Optic slot weaponOptics
+AF7_Vanguard + M68Optic weapon mem eye = 0.236, 0.1075, -1.78175e-08
+AF7_Vanguard + M68Optic weapon mem usti hlavne = -0.444, 0.0655, 3.35211e-08
+AF7_Vanguard + M68Optic weapon mem konec hlavne = -0.344, 0.0655, 2.59713e-08
+AF7_Vanguard + M68Optic optic origin = 0, 0, 0
+AF7_Vanguard + M68Optic optic x axis = 1, 0, 0
+AF7_Vanguard + M68Optic optic y axis = 0, 1, 0
+AF7_Vanguard + M68Optic optic z axis = 0, 0, 1
+AF7_Vanguard + M68Optic optic mem eyeScope = 0.039, 0.172938, 0 | in weapon 0.0390625, 0.172943, 0
+AF7_Vanguard + M68Optic optic mem cameraDir = 0.039, 0, 0 | in weapon 0.0390625, 0, 0
+AF7_Vanguard + M68Optic GetCameraPoint pos 0.039, 0.172938, 0 dir 0, -1, 0 zoomInit 0.5236 allowsDOF true
+AF7_Vanguard + M68Optic optic box -0.0154627, -0.109111, -0.51015 .. 0.0953033, 0.198579, 0.082459
+AF7_Vanguard + M68Optic weapon box -0.57132, -0.115, -0.064 .. 0.53652, 0.191, 0.104
+AF_PeaceKeeper + M68Optic slot weaponOptics
+AF_PeaceKeeper + M68Optic weapon mem eye = 0.19, 0.1515, -1.43446e-08
+AF_PeaceKeeper + M68Optic weapon mem usti hlavne = -0.5423, 0.0887, 4.09425e-08
+AF_PeaceKeeper + M68Optic weapon mem konec hlavne = -0.0741, 0.0888, 5.59439e-09
+AF_PeaceKeeper + M68Optic optic origin = 0, 0, 0
+AF_PeaceKeeper + M68Optic optic x axis = 1, 0, 0
+AF_PeaceKeeper + M68Optic optic y axis = 0, 1, 0
+AF_PeaceKeeper + M68Optic optic z axis = 0, 0, 1
+AF_PeaceKeeper + M68Optic optic mem eyeScope = 0.039, 0.172938, 0 | in weapon 0.0390625, 0.172943, 0
+AF_PeaceKeeper + M68Optic optic mem cameraDir = 0.039, 0, 0 | in weapon 0.0390625, 0, 0
+AF_PeaceKeeper + M68Optic GetCameraPoint pos 0.039, 0.172938, 0 dir 0, -1, 0 zoomInit 0.5236 allowsDOF true
+AF_PeaceKeeper + M68Optic optic box -0.0154627, -0.109111, -0.51015 .. 0.0953033, 0.198579, 0.082459
+AF_PeaceKeeper + M68Optic weapon box -0.635813, -0.10693, -0.102691 .. 0.482928, 0.27863, 0.41559
+AF_StG44 + AF_ZF4Optic slot weaponOpticsAFStG
+AF_StG44 + AF_ZF4Optic weapon mem eye = 0.23, 0.15, -0.0102
+AF_StG44 + AF_ZF4Optic weapon mem usti hlavne = -0.47, 0.0976, -0.0102
+AF_StG44 + AF_ZF4Optic weapon mem konec hlavne = -0.11, 0.0976, -0.0102
+AF_StG44 + AF_ZF4Optic optic origin = 0, 0, 0
+AF_StG44 + AF_ZF4Optic optic x axis = 1, 0, 0
+AF_StG44 + AF_ZF4Optic optic y axis = 0, 1, 0
+AF_StG44 + AF_ZF4Optic optic z axis = 0, 0, 1
+AF_StG44 + AF_ZF4Optic optic mem eyeScope = 0.132, 0, -9.96572e-09 | in weapon 0.131836, 0, 0
+AF_StG44 + AF_ZF4Optic optic mem cameraDir = -0.368, 0, 2.77832e-08 | in weapon -0.368164, 0, 0
+AF_StG44 + AF_ZF4Optic GetCameraPoint pos 0.132, 0, -9.96572e-09 dir -1, 0, 7.54979e-08 zoomInit 0.261733 allowsDOF false
+AF_StG44 + AF_ZF4Optic optic box -0.368, -0.026, -0.0177077 .. 0.132, 0.0262159, 0.0262159
+AF_StG44 + AF_ZF4Optic weapon box -0.70696, -0.0749069, -0.0772 .. 0.50936, 0.300264, 0.1268
+AFM41_Pathfinder + PUScopeOptic slot weaponOpticsMosin
+AFM41_Pathfinder + PUScopeOptic weapon mem eye = 0.1582, 0.1377, -1.19438e-08
+AFM41_Pathfinder + PUScopeOptic weapon mem usti hlavne = -0.8305, 0.1161, 6.2701e-08
+AFM41_Pathfinder + PUScopeOptic weapon mem konec hlavne = -0.4225, 0.1161, 3.18979e-08
+AFM41_Pathfinder + PUScopeOptic optic origin = 0, 0, 0
+AFM41_Pathfinder + PUScopeOptic optic x axis = 1, 0, 0
+AFM41_Pathfinder + PUScopeOptic optic y axis = 0, 1, 0
+AFM41_Pathfinder + PUScopeOptic optic z axis = 0, 0, 1
+AFM41_Pathfinder + PUScopeOptic optic mem eyeScope = 0.042195, 0.272746, -9.07856e-07 | in weapon 0.0419922, 0.272736, 0
+AFM41_Pathfinder + PUScopeOptic optic mem cameraDir = 0.042195, 0, -9.07856e-07 | in weapon 0.0419922, 0, 0
+AFM41_Pathfinder + PUScopeOptic GetCameraPoint pos 0.042195, 0.272746, -9.07856e-07 dir 0, -1, 0 zoomInit 0.112171 allowsDOF false
+AFM41_Pathfinder + PUScopeOptic optic box -0.0286648, -0.115022, -0.441651 .. 0.0891463, 0.307998, 0.103258
+AFM41_Pathfinder + PUScopeOptic weapon box -1.02628, -0.0783086, -0.0636599 .. 0.54668, 0.267268, 0.09306
+M68Optic inventorySlot weaponOptics 
+ReflexOptic inventorySlot WeaponOptics 
+KobraOptic inventorySlot weaponOpticsAK 
+PUScopeOptic inventorySlot weaponOpticsMosin 
+FNP45_MRDSOptic inventorySlot pistolOptics weaponOpticsCrossbow 
+HuntingOptic inventorySlot weaponOpticsHunting 
+PSO1Optic inventorySlot weaponOpticsAK 
+ACOGOptic inventorySlot WeaponOptics 
+M4_T3NRDSOptic inventorySlot weaponOptics 
+DONE

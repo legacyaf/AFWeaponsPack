@@ -78,6 +78,12 @@
             <item name="AF_ZF4Optic" chance="1.00"/>
         </attachments>
     </type>
+    <!-- The IR red dot sight: half spawn with a 9 V battery fitted. -->
+    <type name="AF_IRDotOptic">
+        <attachments chance="0.50">
+            <item name="Battery9V" chance="1.00"/>
+        </attachments>
+    </type>
     <!-- The Vampir night scope: half spawn with a 9 V battery fitted. -->
     <type name="AF_VampirOptic">
         <attachments chance="0.50">
