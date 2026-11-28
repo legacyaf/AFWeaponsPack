@@ -106,7 +106,7 @@ A compact red dot sight with its own model, for almost every weapon.
 
 [list]
 [*][b]Universal mount:[/b] it fits rails, bolt-action receiver tops, AK side rails and the AF StG 44. The mount changes to suit the weapon it is put on.
-[*][b]Night vision:[/b] by day a plain red dot; at night the view through it is night vision.
+[*][b]Infrared:[/b] by day a plain red dot; at night a green infrared picture shows through the sight, and only there. Other players do not see it.
 [*]It needs a 9 V battery.
 [/list]
 

@@ -824,14 +824,14 @@ class CfgVehicles
 	// AF IR red dot sight: one sight for every weapon with an optics mount (rails, receiver tops, AK
 	// side rails, the AF StG 44). It inherits the vanilla tube red dot (M68Optic): its 1x view, its
 	// battery and the power it draws. Its own: the model, which holds the sight on three mounts and
-	// shows the one for the slot it is in, the red dot, and night vision through the sight at night
+	// shows the one for the slot it is in, the red dot, and an infrared picture through the sight at night
 	// (AF_IRDotOptic.c, AF_IRDotCamera.c).
 	class M68Optic;
 	class AF_IRDotOptic: M68Optic
 	{
 		scope = 2;
 		displayName = "AF IR Red Dot Sight";
-		descriptionShort = "A compact red dot sight with an infrared illuminator. By day it is a plain red dot; at night the view through it is night vision. It needs a 9 V battery. Its mount adapts: it fits rails, receiver tops, AK side rails and the AF StG 44.";
+		descriptionShort = "A compact red dot sight with an infrared illuminator. By day it is a plain red dot; at night an infrared picture shows through the sight, and only there. It needs a 9 V battery. Its mount adapts: it fits rails, receiver tops, AK side rails and the AF StG 44.";
 		model = "\AF_Weapons\afoptics\afirdot.p3d";
 		weight = 350;
 		itemSize[] = {2, 1};

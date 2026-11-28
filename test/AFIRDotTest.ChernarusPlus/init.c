@@ -235,9 +235,10 @@ class CustomMission: MissionGameplay
 		GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(this.AFBatteryOut, 15000, false);
 		GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(this.AFAimShot, 18000, false, "ads_night_no_battery");
 		GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(this.AFUnaim, 19000, false);
-		GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(this.AFNoon, 20000, false);
-		GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(this.AFLower, 25000, false);
-		GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(this.AFNext, 26500, false);
+		GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(this.AFShotNamed, 20500, false, "view_night_unaimed");
+		GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(this.AFNoon, 21500, false);
+		GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(this.AFLower, 27000, false);
+		GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(this.AFNext, 28500, false);
 	}
 
 	void AFShotNamed(string name)
@@ -270,7 +271,7 @@ class CustomMission: MissionGameplay
 			bool battery = optic.FindAttachmentBySlotName("BatteryD") != null;
 			state = "inOptics=" + optic.IsInOptics().ToString() + " mount=" + dot.AF_GetMount().ToString() + " working=" + optic.IsWorking().ToString();
 			state = state + " mode=" + optic.GetCurrentOpticMode().ToString() + " nvType=" + optic.GetCurrentNVType().ToString() + " battery=" + battery.ToString();
-			state = state + " night=" + GetGame().GetWorld().IsNight().ToString();
+			state = state + " night=" + GetGame().GetWorld().IsNight().ToString() + " infrared=" + dot.AF_InfraredOn().ToString();
 			if (g_AFHeld)
 				state = state + " camera in weapon " + g_AFHeld.WorldToModel(GetGame().GetCurrentCameraPosition()).ToString();
 		}

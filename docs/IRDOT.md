@@ -7,7 +7,7 @@ Owner, 2026-11-28: "lets make a infa red red dot sight that is universal".
 | Class | `AF_IRDotOptic` (config inherits the vanilla `M68Optic`; script class on `ItemOptics`) |
 | Fits | `weaponOptics` (rails: most vanilla rifles and SMGs, AF-7, PeaceKeeper), `weaponOpticsAK` (AK side rails, SVD, VSS), `weaponOpticsMosin` (Mosin, SKS, AF M41), `weaponOpticsHunting`, `weaponOpticsAFStG` (AF StG 44) |
 | Does not fit | pistols, the crossbow, the M107A1 (built-in scope), the MP40 and P08 (no optics mount) |
-| View | 1x red dot. With a charged battery, in night mode (the default) and at night, the view through it is the game's night-vision picture |
+| View | 1x red dot. At night, with a charged battery and infrared on (the default), a green infrared picture shows through the sight only; the rest of the view stays dark |
 | Power | a 9 V battery (vanilla `Battery9V`). The dot is lit while a charged battery is fitted |
 | Size | 0.35 kg, 2 x 1 in the inventory; one 2048 texture set (`afirdot`) |
 | Files | `blender/afirdot.py`, `source/AF_Weapons/afoptics/` (`afirdot.p3d`, `model.cfg`, `data/afirdot*`), `AF_IRDotOptic.c`, `AF_IRDotCamera.c` |
@@ -58,10 +58,30 @@ Second run, 2026-11-28, after a rebake with three fixes:
 - Dot picture larger (core 6 % of the tube's radius, was 4 %).
 - Same camera points and night-vision states as the first run. Pictures: `docs/img/irdot_ingame_*.png`.
 
+## Infrared through the sight only (owner, 2026-11-28)
+
+Owner: "Infrared should only be visible through the sight instead of making the whole first person view NVG".
+The game's night vision is a filter over the whole screen, so it is no longer used (`GetCurrentNVType` returns
+none). Instead, while the player aims through the sight at night with a charged battery and infrared on, the
+sight makes a narrow green spot light (`AF_IRDotLight`) 0.9 m in front of the eye, along the sight's axis. It is
+made only on the aiming player's own game, so no other player sees it, and it is narrower than the tube's
+window, so it lights what is seen through the tube and nothing beside it. It goes when the player stops aiming.
+
+- First try: the beam faced the shooter and lit the inside of the tube. In this model's space "forward" lies
+  along an up-down axis, and `VectorToAngles` turned it round; the angles now come from a matrix
+  (`Math3D.DirectionAndUpMatrix`, `MatrixToAngles`).
+- Tuned in one run of nine settings (`test/AFIRBeamTune`, M4A1, `docs/img/irdot_beam_tuning.png`): angle 8 and
+  12 stay inside the window, 20 and more spill round the sight; brightness 8 gives a clear green picture, 40
+  burns out to white; 0.3 m ahead, or at the eye, lights the rifle's own front sight.
+- Kept: angle 11, brightness 8, range 150 m, 0.9 m ahead, no ambient share.
+- Checked at night on all three mounts (`test/AFIRBeamCheck`, `docs/img/irdot_beam_mounts.png`; run at
+  brightness 10): M4A1, AKM and AF StG 44 show the green picture in the window only, and nothing when not aiming.
+
 ## Not done
 
 - Pistols and the crossbow (their slot would need a fourth, much lower mount).
-- The battery does not drain: the dot and the night vision work whenever a charged battery is fitted.
-- The night-vision switch is the vanilla "switch mode" action, which needs the sight in the hands, not on a weapon.
-- In night vision the red dot shows as a pale spot (the night picture is one colour).
+- The battery drains only while aiming (the game switches a sight on when the player looks through it).
+- The infrared switch is the vanilla "switch mode" action, which needs the sight in the hands, not on a weapon.
+- The infrared picture reaches about 150 m and is strongest close by; it is a light, not an amplifier.
+- The infrared states were read from the log on the rail mount in the long test; the beam itself was seen on all three.
 - Not tried on a server with a second player.
