@@ -33,6 +33,9 @@ Class names
                       no other magazine, so do not leave this one out. It holds the
                       vanilla 7.62x39 rounds.
   AF_ZF4Optic         1.5x scope that fits only the StG 44. Spawns: 2 on the map.
+  AF_Suppressor_Rifle   suppressor for rifles of every pattern. Spawns: 6 on the map, Military, Tier 3-4.
+  AF_Suppressor_Pistol  suppressor for pistols and submachine guns. Spawns: 6, Military and Police.
+                      Both last three times as long as the vanilla suppressors.
   AF_IRDotOptic       red dot sight with an infrared picture through it at night. Fits rails, receiver tops, AK
                       side rails and the StG 44. Spawns: 4 on the map, Military, Tier 3-4.
                       It needs a 9 V battery (vanilla Battery9V); half spawn with one.

@@ -129,6 +129,14 @@ BODY_BONE = None
 # A sixth item, if given, is a tuple of named selections the face is put in (a red dot the script lights).
 RAW_QUADS = ()
 
+# A turn applied to everything before the usual one, for a part built upright here that must lie in
+# another frame in its p3d (an attachment made for a vanilla proxy: afsuppressor.py). None = no turn.
+EXTRA_TURN = None
+# Memory selections with more than one point (an animation axis): {name: (point, point, ...)}, in the
+# working frame. And memory points that also belong to a bone, so they move with it: {bone: (names, ...)}.
+MEMORY_AXES = {}
+MEMORY_BONES = {}
+
 # Texture space per part, relative to 1.0. More for what sits in front of the player's eyes
 # in first person, less for parts that are mostly covered or tiny.
 UV_PRIORITY = {
@@ -206,11 +214,12 @@ def poly_sets(me):
 def export_matrix():
     """Working frame (+Y forward, trigger origin) -> vanilla M4 frame, expressed in Blender axes
     (-X forward, +Z up, magazine proxy at the origin)."""
+    turn = EXTRA_TURN if EXTRA_TURN is not None else Matrix.Identity(4)
     if not ORIGIN_EMPTY:
-        return Matrix.Rotation(math.radians(90), 4, "Z")
+        return Matrix.Rotation(math.radians(90), 4, "Z") @ turn
     mag = bpy.data.objects.get(PREFIX + ORIGIN_EMPTY)
     origin = mag.location.copy() if mag else Vector((0, 0.075, -0.0105))
-    return Matrix.Rotation(math.radians(90), 4, "Z") @ Matrix.Translation(-origin)
+    return Matrix.Rotation(math.radians(90), 4, "Z") @ Matrix.Translation(-origin) @ turn
 
 
 def P(v):
@@ -1630,6 +1639,12 @@ def export(bake=True, tex_size=TEX_SIZE):
     for i, (name, p) in enumerate(pts.items()):
         mem.points.append(P(p) + (0,))
         mem.select(name, [i])
+    for bone, names in MEMORY_BONES.items():
+        mem.select(bone, [i for i, name in enumerate(pts) if name in names])
+    for name, axis in MEMORY_AXES.items():
+        first = len(mem.points)
+        mem.points += [P(M @ Vector(a)) + (0,) for a in axis]
+        mem.select(name, range(first, len(mem.points)))
     lods.append(mem)
 
     lods.sort(key=lambda l: l.resolution)

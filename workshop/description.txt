@@ -112,6 +112,18 @@ A compact red dot sight with its own model, for almost every weapon.
 
 Class name: [b]AF_IRDotOptic[/b]
 
+[h1]AF Suppressors[/h1]
+Two sound suppressors with their own models, marked AF in orange.
+
+[list]
+[*][b]AF Rifle Suppressor:[/b] fits rifles of every pattern, M4 and AK types and every rifle that takes the improvised suppressor.
+[*][b]AF Pistol Suppressor:[/b] fits pistols and submachine guns.
+[*]Each one seats itself on the muzzle of the weapon it is put on.
+[*]They last three times as long as the standard suppressors.
+[/list]
+
+Class names: [b]AF_Suppressor_Rifle[/b] and [b]AF_Suppressor_Pistol[/b]
+
 [h1]Server settings[/h1]
 Server owners tune the pack in one file, [b]AF_WeaponsPack.json[/b], which the server writes into its profiles folder on first start.
 

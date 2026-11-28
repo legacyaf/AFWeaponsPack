@@ -1,0 +1,466 @@
+﻿M4A1 + M4_Suppressor slot weaponMuzzleM4
+M4A1 + M4_Suppressor weapon mem eye = 0.256976, 0.135307, -2.07277e-06
+M4A1 + M4_Suppressor weapon mem usti hlavne = -0.419763, 0.0656616, 5.95519e-05
+M4A1 + M4_Suppressor weapon mem konec hlavne = -0.0117944, 0.0656616, 5.95519e-05
+M4A1 + M4_Suppressor optic origin = -0.473633, 0.0687256, 0
+M4A1 + M4_Suppressor optic x axis = 0, -1, 0
+M4A1 + M4_Suppressor optic y axis = 1, 0, 0
+M4A1 + M4_Suppressor optic z axis = 0, 0, 1
+M4A1 + M4_Suppressor optic box -0.0181416, -0.0744248, -0.284009 .. 0.0284586, 0.103115, 0.023643
+M4A1 + M4_Suppressor weapon box -0.879171, -0.213439, -0.274823 .. 0.862884, 0.575512, 0.616213
+M4A1 + ImprovisedSuppressor slot weaponMuzzleM4
+M4A1 + ImprovisedSuppressor weapon mem eye = 0.256976, 0.135307, -2.07277e-06
+M4A1 + ImprovisedSuppressor weapon mem usti hlavne = -0.419763, 0.0656616, 5.95519e-05
+M4A1 + ImprovisedSuppressor weapon mem konec hlavne = -0.0117944, 0.0656616, 5.95519e-05
+M4A1 + ImprovisedSuppressor optic origin = -0.473633, 0.0687256, 0
+M4A1 + ImprovisedSuppressor optic x axis = 0, -1, 0
+M4A1 + ImprovisedSuppressor optic y axis = 1, 0, 0
+M4A1 + ImprovisedSuppressor optic z axis = 0, 0, 1
+M4A1 + ImprovisedSuppressor optic box -0.0694749, -0.204285, -0.445658 .. 0.0899771, 0.131421, 0.133324
+M4A1 + ImprovisedSuppressor weapon box -0.879171, -0.213439, -0.274823 .. 0.862884, 0.575512, 0.616213
+AKM + AK_Suppressor slot weaponMuzzleAK
+AKM + AK_Suppressor weapon mem eye = 0.23, 0.15, -0.01
+AKM + AK_Suppressor weapon mem usti hlavne = -0.43314, 0.0975506, -0.0101947
+AKM + AK_Suppressor weapon mem konec hlavne = -0.0251715, 0.0975506, -0.0101947
+AKM + AK_Suppressor optic origin = -0.568848, 0.101044, -0.0107422
+AKM + AK_Suppressor optic x axis = 0, -1, 0
+AKM + AK_Suppressor optic y axis = 1, 0, 0
+AKM + AK_Suppressor optic z axis = 0, 0, 1
+AKM + AK_Suppressor optic box -0.0360135, -0.132268, -0.523824 .. 0.0386919, 0.123803, 0.0368513
+AKM + AK_Suppressor weapon box -2.54523, -0.359516, -1.20114 .. 1.81909, 0.626272, 1.07976
+AKM + ImprovisedSuppressor slot weaponMuzzleAK
+AKM + ImprovisedSuppressor weapon mem eye = 0.23, 0.15, -0.01
+AKM + ImprovisedSuppressor weapon mem usti hlavne = -0.43314, 0.0975506, -0.0101947
+AKM + ImprovisedSuppressor weapon mem konec hlavne = -0.0251715, 0.0975506, -0.0101947
+AKM + ImprovisedSuppressor optic origin = -0.568848, 0.101044, -0.0107422
+AKM + ImprovisedSuppressor optic x axis = 0, -1, 0
+AKM + ImprovisedSuppressor optic y axis = 1, 0, 0
+AKM + ImprovisedSuppressor optic z axis = 0, 0, 1
+AKM + ImprovisedSuppressor optic box -0.0694749, -0.204285, -0.445658 .. 0.0899771, 0.131421, 0.133324
+AKM + ImprovisedSuppressor weapon box -2.54523, -0.359516, -1.20114 .. 1.81909, 0.626272, 1.07976
+AK74 + AK_Suppressor slot weaponMuzzleAK
+AK74 + AK_Suppressor weapon mem eye = 0.23, 0.147444, -0.01
+AK74 + AK_Suppressor weapon mem usti hlavne = -0.43314, 0.0975506, -0.0101947
+AK74 + AK_Suppressor weapon mem konec hlavne = -0.0251715, 0.0975506, -0.0101947
+AK74 + AK_Suppressor optic origin = -0.557129, 0.100281, -0.00976563
+AK74 + AK_Suppressor optic x axis = 0, -1, 0
+AK74 + AK_Suppressor optic y axis = 1, 0, 0
+AK74 + AK_Suppressor optic z axis = 0, 0, 1
+AK74 + AK_Suppressor optic box -0.0360135, -0.132268, -0.523824 .. 0.0386919, 0.123803, 0.0368513
+AK74 + AK_Suppressor weapon box -2.62017, -0.359516, -1.20936 .. 1.83538, 0.626272, 1.18974
+AK101 + AK_Suppressor slot weaponMuzzleAK
+AK101 + AK_Suppressor weapon mem eye = 0.23, 0.147444, -0.01
+AK101 + AK_Suppressor weapon mem usti hlavne = -0.43314, 0.0975506, -0.0101947
+AK101 + AK_Suppressor weapon mem konec hlavne = -0.0251715, 0.0975506, -0.0101947
+AK101 + AK_Suppressor optic origin = -0.557129, 0.100281, -0.00976563
+AK101 + AK_Suppressor optic x axis = 0, -1, 0
+AK101 + AK_Suppressor optic y axis = 1, 0, 0
+AK101 + AK_Suppressor optic z axis = 0, 0, 1
+AK101 + AK_Suppressor optic box -0.0360135, -0.132268, -0.523824 .. 0.0386919, 0.123803, 0.0368513
+AK101 + AK_Suppressor weapon box -2.62017, -0.359516, -1.20936 .. 1.83538, 0.626272, 1.18974
+Mosin9130 + ImprovisedSuppressor slot suppressorImpro
+Mosin9130 + ImprovisedSuppressor weapon mem eye = 0.158249, 0.137653, -3.46783e-06
+Mosin9130 + ImprovisedSuppressor weapon mem usti hlavne = -0.830494, 0.116082, -4.23638e-07
+Mosin9130 + ImprovisedSuppressor weapon mem konec hlavne = -0.422525, 0.116082, -4.23638e-07
+Mosin9130 + ImprovisedSuppressor optic origin = -0.89502, 0.119049, -0.000976563
+Mosin9130 + ImprovisedSuppressor optic x axis = 0, 1, 0
+Mosin9130 + ImprovisedSuppressor optic y axis = 1, 0, 0
+Mosin9130 + ImprovisedSuppressor optic z axis = 0, 0, -1
+Mosin9130 + ImprovisedSuppressor optic box -0.0694749, -0.204285, -0.445658 .. 0.0899771, 0.131421, 0.133324
+Mosin9130 + ImprovisedSuppressor weapon box -1.42123, -0.600752, -1.3315 .. 1.33439, 0.642037, 0.873469
+SKS + ImprovisedSuppressor slot suppressorImpro
+SKS + ImprovisedSuppressor weapon mem eye = 0.210835, 0.14628, -6e-06
+SKS + ImprovisedSuppressor weapon mem usti hlavne = -0.723024, 0.116858, 0.000979206
+SKS + ImprovisedSuppressor weapon mem konec hlavne = -0.136025, 0.116858, 0.000979206
+SKS + ImprovisedSuppressor optic origin = -0.670898, 0.116913, -0.000976563
+SKS + ImprovisedSuppressor optic x axis = 0, 1, 0
+SKS + ImprovisedSuppressor optic y axis = 1, 0, 0
+SKS + ImprovisedSuppressor optic z axis = 0, 0, -1
+SKS + ImprovisedSuppressor optic box -0.0694749, -0.204285, -0.445658 .. 0.0899771, 0.131421, 0.133324
+SKS + ImprovisedSuppressor weapon box -1.12932, -0.0628018, -0.272714 .. 0.583429, 0.272605, 0.606147
+Winchester70 + ImprovisedSuppressor slot suppressorImpro
+Winchester70 + ImprovisedSuppressor weapon mem eye = 0.164048, 0.13723, 0.000155052
+Winchester70 + ImprovisedSuppressor weapon mem usti hlavne = -0.830494, 0.115839, 5.95519e-05
+Winchester70 + ImprovisedSuppressor weapon mem konec hlavne = -0.422525, 0.115839, 5.95519e-05
+Winchester70 + ImprovisedSuppressor optic origin = -0.83252, 0.114777, 0
+Winchester70 + ImprovisedSuppressor optic x axis = 0, 1, 0
+Winchester70 + ImprovisedSuppressor optic y axis = 1, 0, 0
+Winchester70 + ImprovisedSuppressor optic z axis = 0, 0, -1
+Winchester70 + ImprovisedSuppressor optic box -0.0694749, -0.204285, -0.445658 .. 0.0899771, 0.131421, 0.133324
+Winchester70 + ImprovisedSuppressor weapon box -0.95848, -0.600588, -1.31343 .. 0.550748, 0.632372, 0.677256
+FNX45 + PistolSuppressor slot pistolMuzzle
+FNX45 + PistolSuppressor weapon mem eye = 0.302358, 0.0856038, 0.0002
+FNX45 + PistolSuppressor weapon mem usti hlavne = -0.218842, 0.0649952, 0.000201369
+FNX45 + PistolSuppressor weapon mem konec hlavne = -0.0962875, 0.0649952, 0.000201369
+FNX45 + PistolSuppressor optic origin = -0.290039, 0.0650024, 0
+FNX45 + PistolSuppressor optic x axis = 0, -1, 0
+FNX45 + PistolSuppressor optic y axis = 1, 0, 0
+FNX45 + PistolSuppressor optic z axis = 0, 0, 1
+FNX45 + PistolSuppressor optic box -0.0157294, -0.092269, -0.403586 .. 0.0237956, 0.0981701, 0.0226111
+FNX45 + PistolSuppressor weapon box -0.490138, -0.326122, -0.319884 .. 1.90986, 2.2175, 1.12009
+Glock19 + PistolSuppressor slot pistolMuzzle
+Glock19 + PistolSuppressor weapon mem eye = 0.302358, 0.0796823, -5.93318e-05
+Glock19 + PistolSuppressor weapon mem usti hlavne = -0.226348, 0.0656134, -4.91379e-05
+Glock19 + PistolSuppressor weapon mem konec hlavne = -0.103794, 0.0656134, -4.91379e-05
+Glock19 + PistolSuppressor optic origin = -0.28418, 0.0657654, 0
+Glock19 + PistolSuppressor optic x axis = -0.00195313, -1, 0
+Glock19 + PistolSuppressor optic y axis = 1, -0.00213623, 0
+Glock19 + PistolSuppressor optic z axis = 0, 0, 1
+Glock19 + PistolSuppressor optic box -0.0157294, -0.092269, -0.403586 .. 0.0237956, 0.0981701, 0.0226111
+Glock19 + PistolSuppressor weapon box -0.346932, -0.288066, -0.520305 .. 0.40725, 2.23063, 1.13821
+CZ75 + PistolSuppressor slot pistolMuzzle
+CZ75 + PistolSuppressor weapon mem eye = 0.302, 0.0798499, 0
+CZ75 + PistolSuppressor weapon mem usti hlavne = -0.226348, 0.0684764, 0.000201369
+CZ75 + PistolSuppressor weapon mem konec hlavne = -0.103794, 0.0684764, 0.000201369
+CZ75 + PistolSuppressor optic origin = -0.297852, 0.0667725, 0
+CZ75 + PistolSuppressor optic x axis = -0.00927734, -0.999969, 0
+CZ75 + PistolSuppressor optic y axis = 1, -0.0093689, 0
+CZ75 + PistolSuppressor optic z axis = 0, 0, 1
+CZ75 + PistolSuppressor optic box -0.0157294, -0.092269, -0.403586 .. 0.0237956, 0.0981701, 0.0226111
+CZ75 + PistolSuppressor weapon box -0.544436, -0.795457, -1.20001 .. 2.17054, 2.29693, 1.2001
+MP5K + PistolSuppressor slot pistolMuzzle
+MP5K + PistolSuppressor weapon mem eye = 0.29619, 0.120853, -2.07277e-06
+MP5K + PistolSuppressor weapon mem usti hlavne = -0.185861, 0.0659432, 6.74844e-06
+MP5K + PistolSuppressor weapon mem konec hlavne = -0.0428428, 0.0659432, 6.74844e-06
+MP5K + PistolSuppressor optic origin = -0.276855, 0.0661011, 0
+MP5K + PistolSuppressor optic x axis = 0, -1, 0
+MP5K + PistolSuppressor optic y axis = 1, 0, 0
+MP5K + PistolSuppressor optic z axis = 0, 0, 1
+MP5K + PistolSuppressor optic box -0.0157294, -0.092269, -0.403586 .. 0.0237956, 0.0981701, 0.0226111
+MP5K + PistolSuppressor weapon box -0.476926, -0.367152, -0.320009 .. 1.92307, 0.544987, 1.1201
+UMP45 + PistolSuppressor slot pistolMuzzle
+UMP45 + PistolSuppressor weapon mem eye = 0.274135, 0.136375, -2.07277e-06
+UMP45 + PistolSuppressor weapon mem usti hlavne = -0.272307, 0.0724236, 6.74844e-06
+UMP45 + PistolSuppressor weapon mem konec hlavne = -0.0752212, 0.0724236, 6.74844e-06
+UMP45 + PistolSuppressor optic origin = -0.341309, 0.0751953, 0
+UMP45 + PistolSuppressor optic x axis = 0, -1, 0
+UMP45 + PistolSuppressor optic y axis = 1, 0, 0
+UMP45 + PistolSuppressor optic z axis = 0, 0, 1
+UMP45 + PistolSuppressor optic box -0.0157294, -0.092269, -0.403586 .. 0.0237956, 0.0981701, 0.0226111
+UMP45 + PistolSuppressor weapon box -0.417684, -0.248357, -0.263006 .. 0.500043, 0.603435, 0.486222
+CZ61 + PistolSuppressor slot pistolMuzzle
+CZ61 + PistolSuppressor weapon mem eye = 0.291036, 0.127614, -2.07277e-06
+CZ61 + PistolSuppressor weapon mem usti hlavne = -0.133039, 0.0969315, 6.74844e-06
+CZ61 + PistolSuppressor weapon mem konec hlavne = 0.00997915, 0.0969315, 6.74844e-06
+CZ61 + PistolSuppressor optic origin = -0.177734, 0.0994263, -0.000976563
+CZ61 + PistolSuppressor optic x axis = 0, 1, 0
+CZ61 + PistolSuppressor optic y axis = 1, 0, 0
+CZ61 + PistolSuppressor optic z axis = 0, 0, -1
+CZ61 + PistolSuppressor optic box -0.0157294, -0.092269, -0.403586 .. 0.0237956, 0.0981701, 0.0226111
+CZ61 + PistolSuppressor weapon box -0.259558, -0.0973103, -0.263332 .. 0.480365, 0.461552, 0.489812
+FAL + ImprovisedSuppressor slot suppressorImpro
+FAL + ImprovisedSuppressor weapon mem eye = 0.271, 0.130595, 0
+FAL + ImprovisedSuppressor weapon mem usti hlavne = -0.670687, 0.077512, -6.89206e-05
+FAL + ImprovisedSuppressor weapon mem konec hlavne = -0.182597, 0.077512, -6.89206e-05
+FAL + ImprovisedSuppressor optic origin = -0.766602, 0.0817261, 0
+FAL + ImprovisedSuppressor optic x axis = 0, -1, 0
+FAL + ImprovisedSuppressor optic y axis = 1, 0, 0
+FAL + ImprovisedSuppressor optic z axis = 0, 0, 1
+FAL + ImprovisedSuppressor optic box -0.0694749, -0.204285, -0.445658 .. 0.0899771, 0.131421, 0.133324
+FAL + ImprovisedSuppressor weapon box -0.910602, -0.175673, -0.265821 .. 0.815055, 0.593164, 0.523514
+SCARH + ImprovisedSuppressor slot suppressorImpro
+SCARH + ImprovisedSuppressor weapon mem eye = 0.147, 0.172, 0
+SCARH + ImprovisedSuppressor weapon mem usti hlavne = -0.542261, 0.088744, -5.59528e-05
+SCARH + ImprovisedSuppressor weapon mem konec hlavne = -0.0741236, 0.0887527, -5.59528e-05
+SCARH + ImprovisedSuppressor optic origin = -0.512207, 0.0887451, 0
+SCARH + ImprovisedSuppressor optic x axis = 0, -1, 0
+SCARH + ImprovisedSuppressor optic y axis = 1, 0, 0
+SCARH + ImprovisedSuppressor optic z axis = 0, 0, 1
+SCARH + ImprovisedSuppressor optic box -0.0694749, -0.204285, -0.445658 .. 0.0899771, 0.131421, 0.133324
+SCARH + ImprovisedSuppressor weapon box -0.849198, -0.403222, -1.20308 .. 2.57538, 2.37819, 1.2309
+SCARH + M4_Suppressor FAILED to attach
+SVD + AK_Suppressor slot weaponMuzzleAK
+SVD + AK_Suppressor weapon mem eye = 0.273859, 0.139018, 3.88051e-11
+SVD + AK_Suppressor weapon mem usti hlavne = -0.802952, 0.100512, -6.89206e-05
+SVD + AK_Suppressor weapon mem konec hlavne = -0.125597, 0.100512, -6.89206e-05
+SVD + AK_Suppressor optic origin = -0.816895, 0.100586, 0
+SVD + AK_Suppressor optic x axis = 0, -1, 0
+SVD + AK_Suppressor optic y axis = 1, 0, 0
+SVD + AK_Suppressor optic z axis = 0, 0, 1
+SVD + AK_Suppressor optic box -0.0360135, -0.132268, -0.523824 .. 0.0386919, 0.123803, 0.0368513
+SVD + AK_Suppressor weapon box -0.94134, -0.101573, -0.422993 .. 0.549376, 0.597206, 2.19424
+SVD + ImprovisedSuppressor slot weaponMuzzleAK
+SVD + ImprovisedSuppressor weapon mem eye = 0.273859, 0.139018, 3.88051e-11
+SVD + ImprovisedSuppressor weapon mem usti hlavne = -0.802952, 0.100512, -6.89206e-05
+SVD + ImprovisedSuppressor weapon mem konec hlavne = -0.125597, 0.100512, -6.89206e-05
+SVD + ImprovisedSuppressor optic origin = -0.816895, 0.100586, 0
+SVD + ImprovisedSuppressor optic x axis = 0, -1, 0
+SVD + ImprovisedSuppressor optic y axis = 1, 0, 0
+SVD + ImprovisedSuppressor optic z axis = 0, 0, 1
+SVD + ImprovisedSuppressor optic box -0.0694749, -0.204285, -0.445658 .. 0.0899771, 0.131421, 0.133324
+SVD + ImprovisedSuppressor weapon box -0.94134, -0.101573, -0.422993 .. 0.549376, 0.597206, 2.19424
+VSS + AK_Suppressor FAILED to attach
+AUG + M4_Suppressor slot weaponMuzzleM4
+AUG + M4_Suppressor weapon mem eye = 0.252195, 0.130453, -0.0206486
+AUG + M4_Suppressor weapon mem usti hlavne = -0.737009, 0.0737439, 4.76415e-05
+AUG + M4_Suppressor weapon mem konec hlavne = -0.410634, 0.0737439, 4.76415e-05
+AUG + M4_Suppressor optic origin = -0.459961, 0.0759277, 0
+AUG + M4_Suppressor optic x axis = 0, -1, 0
+AUG + M4_Suppressor optic y axis = 1, 0, 0
+AUG + M4_Suppressor optic z axis = 0, 0, 1
+AUG + M4_Suppressor optic box -0.0181416, -0.0744248, -0.284009 .. 0.0284586, 0.103115, 0.023643
+AUG + M4_Suppressor weapon box -0.966343, -0.505363, -1.20039 .. 1.78566, 2.23059, 1.20039
+Deagle + PistolSuppressor slot pistolMuzzle
+Deagle + PistolSuppressor weapon mem eye = 0.329358, 0.0957668, -2.99999e-06
+Deagle + PistolSuppressor weapon mem usti hlavne = -0.231042, 0.0769578, 0.000201369
+Deagle + PistolSuppressor weapon mem konec hlavne = -0.108487, 0.0769578, 0.000201369
+Deagle + PistolSuppressor optic origin = -0.322266, 0.0756531, 0
+Deagle + PistolSuppressor optic x axis = -0.00195313, -1, 0
+Deagle + PistolSuppressor optic y axis = 1, -0.00213623, 0
+Deagle + PistolSuppressor optic z axis = 0, 0, 1
+Deagle + PistolSuppressor optic box -0.0157294, -0.092269, -0.403586 .. 0.0237956, 0.0981701, 0.0226111
+Deagle + PistolSuppressor weapon box -0.540711, -0.0945682, -1.15807 .. 2.07868, 0.127295, 0.736697
+MKII + PistolSuppressor FAILED to attach
+AF7_Vanguard + M4_Suppressor slot weaponMuzzleM4
+AF7_Vanguard + M4_Suppressor weapon mem eye = 0.236, 0.1075, -1.78175e-08
+AF7_Vanguard + M4_Suppressor weapon mem usti hlavne = -0.444, 0.0655, 3.35211e-08
+AF7_Vanguard + M4_Suppressor weapon mem konec hlavne = -0.344, 0.0655, 2.59713e-08
+AF7_Vanguard + M4_Suppressor optic origin = 0, 0, 0
+AF7_Vanguard + M4_Suppressor optic x axis = 1, 0, 0
+AF7_Vanguard + M4_Suppressor optic y axis = 0, 1, 0
+AF7_Vanguard + M4_Suppressor optic z axis = 0, 0, 1
+AF7_Vanguard + M4_Suppressor optic box -0.0181416, -0.0744248, -0.284009 .. 0.0284586, 0.103115, 0.023643
+AF7_Vanguard + M4_Suppressor weapon box -0.57132, -0.115, -0.064 .. 0.53652, 0.191, 0.104
+AF_PeaceKeeper + ImprovisedSuppressor slot suppressorImpro
+AF_PeaceKeeper + ImprovisedSuppressor weapon mem eye = 0.19, 0.1515, -1.43446e-08
+AF_PeaceKeeper + ImprovisedSuppressor weapon mem usti hlavne = -0.5423, 0.0887, 4.09425e-08
+AF_PeaceKeeper + ImprovisedSuppressor weapon mem konec hlavne = -0.0741, 0.0888, 5.59439e-09
+AF_PeaceKeeper + ImprovisedSuppressor optic origin = 0, 0, 0
+AF_PeaceKeeper + ImprovisedSuppressor optic x axis = 1, 0, 0
+AF_PeaceKeeper + ImprovisedSuppressor optic y axis = 0, 1, 0
+AF_PeaceKeeper + ImprovisedSuppressor optic z axis = 0, 0, 1
+AF_PeaceKeeper + ImprovisedSuppressor optic box -0.0694749, -0.204285, -0.445658 .. 0.0899771, 0.131421, 0.133324
+AF_PeaceKeeper + ImprovisedSuppressor weapon box -0.635813, -0.10693, -0.102691 .. 0.482928, 0.27863, 0.41559
+AF_StG44 + AK_Suppressor slot weaponMuzzleAK
+AF_StG44 + AK_Suppressor weapon mem eye = 0.23, 0.15, -0.0102
+AF_StG44 + AK_Suppressor weapon mem usti hlavne = -0.47, 0.0976, -0.0102
+AF_StG44 + AK_Suppressor weapon mem konec hlavne = -0.11, 0.0976, -0.0102
+AF_StG44 + AK_Suppressor optic origin = 0, 0, 0
+AF_StG44 + AK_Suppressor optic x axis = 1, 0, 0
+AF_StG44 + AK_Suppressor optic y axis = 0, 1, 0
+AF_StG44 + AK_Suppressor optic z axis = 0, 0, 1
+AF_StG44 + AK_Suppressor optic box -0.0360135, -0.132268, -0.523824 .. 0.0386919, 0.123803, 0.0368513
+AF_StG44 + AK_Suppressor weapon box -0.70696, -0.0749069, -0.0772 .. 0.50936, 0.300264, 0.1268
+AFM41_Pathfinder + ImprovisedSuppressor slot suppressorImpro
+AFM41_Pathfinder + ImprovisedSuppressor weapon mem eye = 0.1582, 0.1377, -1.19438e-08
+AFM41_Pathfinder + ImprovisedSuppressor weapon mem usti hlavne = -0.8305, 0.1161, 6.2701e-08
+AFM41_Pathfinder + ImprovisedSuppressor weapon mem konec hlavne = -0.4225, 0.1161, 3.18979e-08
+AFM41_Pathfinder + ImprovisedSuppressor optic origin = 0, 0, 0
+AFM41_Pathfinder + ImprovisedSuppressor optic x axis = 1, 0, 0
+AFM41_Pathfinder + ImprovisedSuppressor optic y axis = 0, 1, 0
+AFM41_Pathfinder + ImprovisedSuppressor optic z axis = 0, 0, 1
+AFM41_Pathfinder + ImprovisedSuppressor optic box -0.0694749, -0.204285, -0.445658 .. 0.0899771, 0.131421, 0.133324
+AFM41_Pathfinder + ImprovisedSuppressor weapon box -1.02628, -0.0783086, -0.0636599 .. 0.54668, 0.267268, 0.09306
+AF_MP40 + PistolSuppressor slot pistolMuzzle
+AF_MP40 + PistolSuppressor weapon mem eye = 0.2741, 0.0994, -2.0694e-08
+AF_MP40 + PistolSuppressor weapon mem usti hlavne = -0.403, 0.0724, 3.04257e-08
+AF_MP40 + PistolSuppressor weapon mem konec hlavne = -0.2, 0.0724, 1.50996e-08
+AF_MP40 + PistolSuppressor optic origin = 0, 0, 0
+AF_MP40 + PistolSuppressor optic x axis = 1, 0, 0
+AF_MP40 + PistolSuppressor optic y axis = 0, 1, 0
+AF_MP40 + PistolSuppressor optic z axis = 0, 0, 1
+AF_MP40 + PistolSuppressor optic box -0.0157294, -0.092269, -0.403586 .. 0.0237956, 0.0981701, 0.0226111
+AF_MP40 + PistolSuppressor weapon box -0.55829, -0.10564, -0.06428 .. 0.47839, 0.22604, 0.10948
+AF_P08 + PistolSuppressor slot pistolMuzzle
+AF_P08 + PistolSuppressor weapon mem eye = 0.2586, 0.0838, -1.95238e-08
+AF_P08 + PistolSuppressor weapon mem usti hlavne = -0.205, 0.069, 1.54771e-08
+AF_P08 + PistolSuppressor weapon mem konec hlavne = -0.105, 0.069, 7.92728e-09
+AF_P08 + PistolSuppressor optic origin = 0, 0, 0
+AF_P08 + PistolSuppressor optic x axis = 1, 0, 0
+AF_P08 + PistolSuppressor optic y axis = 0, 1, 0
+AF_P08 + PistolSuppressor optic z axis = 0, 0, 1
+AF_P08 + PistolSuppressor optic box -0.0157294, -0.092269, -0.403586 .. 0.0237956, 0.0981701, 0.0226111
+AF_P08 + PistolSuppressor weapon box -0.34992, -0.0682737, -0.06 .. 0.31392, 0.146934, 0.06
+slot Slot_Muzzle1
+slot Slot_Muzzle2
+slot Slot_Muzzle3
+slot Slot_pistolMuzzle
+slot Slot_weaponBayonet
+slot Slot_weaponBayonetAK
+slot Slot_weaponBayonetMosin
+slot Slot_weaponBayonetSKS
+slot Slot_weaponBayonetLeeEnfield
+slot Slot_weaponMuzzle
+slot Slot_weaponMuzzleAK
+slot Slot_weaponMuzzleM4
+slot Slot_weaponMuzzleMP5
+slot Slot_weaponMuzzleMosin
+slot Slot_suppressorImpro
+==== M4_Suppressor : ItemSuppressor
+CfgVehicles M4_Suppressor scope = 2 | 2
+CfgVehicles M4_Suppressor displayName = $STR_cfgVehicles_M4_Suppressor0 | 0
+CfgVehicles M4_Suppressor descriptionShort = $STR_cfgVehicles_M4_Suppressor1 | 0
+CfgVehicles M4_Suppressor model = \dz\weapons\attachments\muzzle\suppressor_556.p3d | 0
+CfgVehicles M4_Suppressor rotationFlags = 17 | 17
+CfgVehicles M4_Suppressor reversed = 0 | 0
+CfgVehicles M4_Suppressor weight = 73 | 73
+CfgVehicles M4_Suppressor itemSize = [3][1]
+CfgVehicles M4_Suppressor itemModelLength = 0.148 | 0.148
+CfgVehicles M4_Suppressor barrelArmor = 2250 | 2250
+CfgVehicles M4_Suppressor lootCategory = Attachments | 0
+CfgVehicles M4_Suppressor lootTag = [Military_west]
+CfgVehicles M4_Suppressor inventorySlot = [weaponMuzzleM4]
+CfgVehicles M4_Suppressor simulation = ItemSuppressor | 0
+CfgVehicles M4_Suppressor dispersionModifier = -0.00015 | -0.00015
+CfgVehicles M4_Suppressor dispersionCondition = true | 0
+CfgVehicles M4_Suppressor noiseShootModifier = -0.93 | -0.93
+CfgVehicles M4_Suppressor recoilModifier = [0.9][0.9][0.9]
+CfgVehicles M4_Suppressor swayModifier = [1.3][1.3][1.3]
+CfgVehicles M4_Suppressor selectionFireAnim = zasleh | 0
+CfgVehicles M4_Suppressor soundIndex = 1 | 1
+CfgVehicles M4_Suppressor muzzlePos = usti hlavne | 0
+CfgVehicles M4_Suppressor DamageSystem {class}
+CfgVehicles M4_Suppressor DamageSystem GlobalHealth {class}
+CfgVehicles M4_Suppressor DamageSystem GlobalHealth Health {class}
+CfgVehicles M4_Suppressor DamageSystem GlobalHealth Health hitpoints = 4 | 4
+CfgVehicles M4_Suppressor DamageSystem GlobalHealth Health healthLevels = [][][][][]
+CfgVehicles M4_Suppressor Particles {class}
+CfgVehicles M4_Suppressor Particles OnFire {class}
+CfgVehicles M4_Suppressor Particles OnFire MuzzleFlash {class}
+CfgVehicles M4_Suppressor Particles OnFire MuzzleFlash overrideParticle = weapon_shot_fnx_02 | 0
+CfgVehicles M4_Suppressor Particles OnFire MuzzleFlash onlyWithinHealthLabel = [0][3]
+CfgVehicles M4_Suppressor Particles OnOverheating {class}
+CfgVehicles M4_Suppressor Particles OnOverheating shotsToStartOverheating = 3 | 3
+CfgVehicles M4_Suppressor Particles OnOverheating maxOverheatingValue = 10 | 10
+CfgVehicles M4_Suppressor Particles OnOverheating overheatingDecayInterval = 1 | 1
+CfgVehicles M4_Suppressor Particles OnOverheating SmokeTrail {class}
+CfgVehicles M4_Suppressor Particles OnOverheating SmokeTrail overrideParticle = smoking_barrel_small | 0
+CfgVehicles M4_Suppressor Particles OnOverheating SmokeTrail onlyWithinRainLimits = [0][0.2]
+CfgVehicles M4_Suppressor Particles OnOverheating SmokingBarrelHotSteamSmall {class}
+CfgVehicles M4_Suppressor Particles OnOverheating SmokingBarrelHotSteamSmall overrideParticle = smoking_barrel_steam_small | 0
+CfgVehicles M4_Suppressor Particles OnOverheating SmokingBarrelHotSteamSmall positionOffset = [0][0.1][0]
+CfgVehicles M4_Suppressor Particles OnOverheating SmokingBarrelHotSteamSmall onlyWithinOverheatLimits = [0][1]
+CfgVehicles M4_Suppressor Particles OnOverheating SmokingBarrelHotSteamSmall onlyWithinRainLimits = [0.2][1]
+==== AK_Suppressor : ItemSuppressor
+CfgVehicles AK_Suppressor scope = 2 | 2
+CfgVehicles AK_Suppressor displayName = $STR_cfgVehicles_AK_Suppressor0 | 0
+CfgVehicles AK_Suppressor descriptionShort = $STR_cfgVehicles_AK_Suppressor1 | 0
+CfgVehicles AK_Suppressor model = \dz\weapons\attachments\muzzle\suppressor_545.p3d | 0
+CfgVehicles AK_Suppressor rotationFlags = 17 | 17
+CfgVehicles AK_Suppressor reversed = 0 | 0
+CfgVehicles AK_Suppressor weight = 100 | 100
+CfgVehicles AK_Suppressor itemSize = [3][1]
+CfgVehicles AK_Suppressor itemModelLength = 0.23 | 0.23
+CfgVehicles AK_Suppressor barrelArmor = 2250 | 2250
+CfgVehicles AK_Suppressor lootCategory = Attachments | 0
+CfgVehicles AK_Suppressor lootTag = [Military_east]
+CfgVehicles AK_Suppressor inventorySlot = [weaponMuzzleAK]
+CfgVehicles AK_Suppressor simulation = ItemSuppressor | 0
+CfgVehicles AK_Suppressor dispersionModifier = -0.00015 | -0.00015
+CfgVehicles AK_Suppressor dispersionCondition = true | 0
+CfgVehicles AK_Suppressor noiseShootModifier = -0.93 | -0.93
+CfgVehicles AK_Suppressor recoilModifier = [0.9][0.9][0.9]
+CfgVehicles AK_Suppressor swayModifier = [1.3][1.3][1.3]
+CfgVehicles AK_Suppressor selectionFireAnim = zasleh | 0
+CfgVehicles AK_Suppressor soundIndex = 1 | 1
+CfgVehicles AK_Suppressor muzzlePos = usti hlavne | 0
+CfgVehicles AK_Suppressor Particles {class}
+CfgVehicles AK_Suppressor Particles OnFire {class}
+CfgVehicles AK_Suppressor Particles OnFire MuzzleFlashAssault {class}
+CfgVehicles AK_Suppressor Particles OnFire MuzzleFlashAssault overrideParticle = weapon_shot_akm_02 | 0
+CfgVehicles AK_Suppressor Particles OnFire MuzzleFlashAssault onlyWithinHealthLabel = [0][3]
+CfgVehicles AK_Suppressor Particles OnOverheating {class}
+CfgVehicles AK_Suppressor Particles OnOverheating shotsToStartOverheating = 2 | 2
+CfgVehicles AK_Suppressor Particles OnOverheating maxOverheatingValue = 20 | 20
+CfgVehicles AK_Suppressor Particles OnOverheating overheatingDecayInterval = 1 | 1
+CfgVehicles AK_Suppressor Particles OnOverheating SmokingBarrel {class}
+CfgVehicles AK_Suppressor Particles OnOverheating SmokingBarrel overrideParticle = smoking_barrel_small | 0
+CfgVehicles AK_Suppressor Particles OnOverheating SmokingBarrel onlyWithinRainLimits = [0][0.2]
+CfgVehicles AK_Suppressor Particles OnOverheating SmokingBarrelHotSteamSmall {class}
+CfgVehicles AK_Suppressor Particles OnOverheating SmokingBarrelHotSteamSmall overrideParticle = smoking_barrel_steam_small | 0
+CfgVehicles AK_Suppressor Particles OnOverheating SmokingBarrelHotSteamSmall positionOffset = [0][0.1][0]
+CfgVehicles AK_Suppressor Particles OnOverheating SmokingBarrelHotSteamSmall onlyWithinRainLimits = [0.2][1]
+CfgVehicles AK_Suppressor DamageSystem {class}
+CfgVehicles AK_Suppressor DamageSystem GlobalHealth {class}
+CfgVehicles AK_Suppressor DamageSystem GlobalHealth Health {class}
+CfgVehicles AK_Suppressor DamageSystem GlobalHealth Health hitpoints = 4 | 4
+CfgVehicles AK_Suppressor DamageSystem GlobalHealth Health healthLevels = [][][][][]
+==== PistolSuppressor : ItemSuppressor
+CfgVehicles PistolSuppressor scope = 2 | 2
+CfgVehicles PistolSuppressor displayName = $STR_cfgVehicles_PistolSuppressor0 | 0
+CfgVehicles PistolSuppressor descriptionShort = $STR_cfgVehicles_PistolSuppressor1 | 0
+CfgVehicles PistolSuppressor model = \dz\weapons\attachments\muzzle\suppressor_45acp.p3d | 0
+CfgVehicles PistolSuppressor rotationFlags = 17 | 17
+CfgVehicles PistolSuppressor reversed = 0 | 0
+CfgVehicles PistolSuppressor weight = 70 | 70
+CfgVehicles PistolSuppressor itemSize = [3][1]
+CfgVehicles PistolSuppressor itemModelLength = 0.176 | 0.176
+CfgVehicles PistolSuppressor barrelArmor = 600 | 600
+CfgVehicles PistolSuppressor lootCategory = Attachments | 0
+CfgVehicles PistolSuppressor lootTag = [Military_east][Military_west][Police][Civilian]
+CfgVehicles PistolSuppressor inventorySlot = [pistolMuzzle]
+CfgVehicles PistolSuppressor simulation = ItemSuppressor | 0
+CfgVehicles PistolSuppressor dispersionModifier = -0.00015 | -0.00015
+CfgVehicles PistolSuppressor dispersionCondition = true | 0
+CfgVehicles PistolSuppressor noiseShootModifier = -0.93 | -0.93
+CfgVehicles PistolSuppressor recoilModifier = [0.9][0.9][0.9]
+CfgVehicles PistolSuppressor swayModifier = [1.3][1.3][1.3]
+CfgVehicles PistolSuppressor selectionFireAnim = zasleh | 0
+CfgVehicles PistolSuppressor soundIndex = 1 | 1
+CfgVehicles PistolSuppressor muzzlePos = usti hlavne | 0
+CfgVehicles PistolSuppressor Particles {class}
+CfgVehicles PistolSuppressor Particles OnFire {class}
+CfgVehicles PistolSuppressor Particles OnFire MuzzleFlash {class}
+CfgVehicles PistolSuppressor Particles OnFire MuzzleFlash overrideParticle = weapon_shot_fnx_02 | 0
+CfgVehicles PistolSuppressor Particles OnFire MuzzleFlash onlyWithinHealthLabel = [0][3]
+CfgVehicles PistolSuppressor Particles OnOverheating {class}
+CfgVehicles PistolSuppressor Particles OnOverheating shotsToStartOverheating = 2 | 2
+CfgVehicles PistolSuppressor Particles OnOverheating maxOverheatingValue = 10 | 10
+CfgVehicles PistolSuppressor Particles OnOverheating overheatingDecayInterval = 1 | 1
+CfgVehicles PistolSuppressor Particles OnOverheating SmokingBarrel {class}
+CfgVehicles PistolSuppressor Particles OnOverheating SmokingBarrel overrideParticle = smoking_barrel_small | 0
+CfgVehicles PistolSuppressor Particles OnOverheating SmokingBarrel onlyWithinRainLimits = [0][0.2]
+CfgVehicles PistolSuppressor Particles OnOverheating SmokingBarrelHotSteamSmall {class}
+CfgVehicles PistolSuppressor Particles OnOverheating SmokingBarrelHotSteamSmall overrideParticle = smoking_barrel_steam_small | 0
+CfgVehicles PistolSuppressor Particles OnOverheating SmokingBarrelHotSteamSmall positionOffset = [0][0.1][0]
+CfgVehicles PistolSuppressor Particles OnOverheating SmokingBarrelHotSteamSmall onlyWithinRainLimits = [0.2][1]
+CfgVehicles PistolSuppressor DamageSystem {class}
+CfgVehicles PistolSuppressor DamageSystem GlobalHealth {class}
+CfgVehicles PistolSuppressor DamageSystem GlobalHealth Health {class}
+CfgVehicles PistolSuppressor DamageSystem GlobalHealth Health hitpoints = 5 | 5
+CfgVehicles PistolSuppressor DamageSystem GlobalHealth Health healthLevels = [][][][][]
+==== ImprovisedSuppressor : ItemSuppressor
+CfgVehicles ImprovisedSuppressor scope = 2 | 2
+CfgVehicles ImprovisedSuppressor displayName = $STR_cfgVehicles_ImprovisedSuppressor0 | 0
+CfgVehicles ImprovisedSuppressor descriptionShort = $STR_cfgVehicles_ImprovisedSuppressor1 | 0
+CfgVehicles ImprovisedSuppressor model = \dz\weapons\attachments\muzzle\bottle_suppressor.p3d | 0
+CfgVehicles ImprovisedSuppressor repairableWithKits = [0]
+CfgVehicles ImprovisedSuppressor repairCosts = [0]
+CfgVehicles ImprovisedSuppressor rotationFlags = 17 | 17
+CfgVehicles ImprovisedSuppressor reversed = 0 | 0
+CfgVehicles ImprovisedSuppressor weight = 50 | 50
+CfgVehicles ImprovisedSuppressor itemSize = [3][1]
+CfgVehicles ImprovisedSuppressor itemModelLength = 0.24 | 0.24
+CfgVehicles ImprovisedSuppressor barrelArmor = 1500 | 1500
+CfgVehicles ImprovisedSuppressor lootCategory = Attachments | 0
+CfgVehicles ImprovisedSuppressor inventorySlot = [suppressorImpro][weaponMuzzleAK][weaponMuzzleM4][pistolMuzzle]
+CfgVehicles ImprovisedSuppressor simulation = ItemSuppressor | 0
+CfgVehicles ImprovisedSuppressor noiseShootModifier = -0.85 | -0.85
+CfgVehicles ImprovisedSuppressor recoilModifier = [1][1][1]
+CfgVehicles ImprovisedSuppressor swayModifier = [1.2][1.2][1.2]
+CfgVehicles ImprovisedSuppressor selectionFireAnim = zasleh | 0
+CfgVehicles ImprovisedSuppressor soundIndex = 2 | 2
+CfgVehicles ImprovisedSuppressor muzzlePos = usti hlavne | 0
+CfgVehicles ImprovisedSuppressor Particles {class}
+CfgVehicles ImprovisedSuppressor Particles OnFire {class}
+CfgVehicles ImprovisedSuppressor Particles OnFire MuzzleFlash {class}
+CfgVehicles ImprovisedSuppressor Particles OnFire MuzzleFlash overrideParticle = weapon_shot_fnx_02 | 0
+CfgVehicles ImprovisedSuppressor Particles OnFire MuzzleFlash onlyWithinHealthLabel = [0][3]
+CfgVehicles ImprovisedSuppressor Particles OnOverheating {class}
+CfgVehicles ImprovisedSuppressor Particles OnOverheating shotsToStartOverheating = 1 | 1
+CfgVehicles ImprovisedSuppressor Particles OnOverheating maxOverheatingValue = 15 | 15
+CfgVehicles ImprovisedSuppressor Particles OnOverheating overheatingDecayInterval = 1 | 1
+CfgVehicles ImprovisedSuppressor Particles OnOverheating SmokeTrail {class}
+CfgVehicles ImprovisedSuppressor Particles OnOverheating SmokeTrail overrideParticle = smoking_barrel_small | 0
+CfgVehicles ImprovisedSuppressor Particles OnOverheating SmokeTrail overrideDirectionVector = [0][180][180]
+CfgVehicles ImprovisedSuppressor Particles OnOverheating SmokeTrail onlyWithinOverheatLimits = [0][0.7]
+CfgVehicles ImprovisedSuppressor Particles OnOverheating SmokeHot {class}
+CfgVehicles ImprovisedSuppressor Particles OnOverheating SmokeHot overrideParticle = smoking_barrel_heavy | 0
+CfgVehicles ImprovisedSuppressor Particles OnOverheating SmokeHot onlyWithinOverheatLimits = [0.7][2]
+CfgVehicles ImprovisedSuppressor DamageSystem {class}
+CfgVehicles ImprovisedSuppressor DamageSystem GlobalHealth {class}
+CfgVehicles ImprovisedSuppressor DamageSystem GlobalHealth Health {class}
+CfgVehicles ImprovisedSuppressor DamageSystem GlobalHealth Health hitpoints = 1 | 1
+CfgVehicles ImprovisedSuppressor DamageSystem GlobalHealth Health healthLevels = [][][][][]
+CfgVehicles ImprovisedSuppressor soundImpactType = plastic | 0
+DONE
