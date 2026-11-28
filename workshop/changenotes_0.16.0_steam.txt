@@ -1,0 +1,26 @@
+[h1]0.16.0: Weapon cases[/h1]
+Seven black soft cases, one made for each AF weapon.
+
+[h1]AF Weapon Cases[/h1]
+[list]
+[*][b]One case per weapon,[/b] sized to it: AF-7 Vanguard, AF M41 Pathfinder, AF MP40, AF P08, AF StG 44, AF M107A1 and AF PeaceKeeper.
+[*][b]Its own weapon only.[/b] Each case takes the weapon it was made for and nothing else. The weapon keeps its magazine and attachments inside.
+[*][b]Worn across the chest,[/b] slanted, in the vest slot.
+[*][b]On a belt:[/b] the P08 pistol case also goes on a belt, in place of a holster. The long cases do not.
+[*][b]Look:[/b] matte black, a zip along the top, zipped pockets, webbing bands, a carry handle and AF in orange.
+[/list]
+
+Class names: [b]AF_WeaponCase_AF7[/b], [b]AF_WeaponCase_M41[/b], [b]AF_WeaponCase_MP40[/b], [b]AF_WeaponCase_P08[/b], [b]AF_WeaponCase_StG44[/b], [b]AF_WeaponCase_M107[/b] and [b]AF_WeaponCase_PK[/b]
+
+[h1]Server owners[/h1]
+[list]
+[*]Seven new loot entries in the types file in [b]ServerFiles[/b], one per case. Add them to your server to make the cases spawn. They spawn empty.
+[*]No other class name, loot or settings changes.
+[/list]
+
+[h1]Known issues[/h1]
+[list]
+[*]The cases are new and have been tested on a standing character in single-player test runs, not yet on a live server.
+[*]A long case passes through the legs and arms when the character moves, crouches or lies down. The M107A1 case is taller than the character's torso and legs together.
+[*]A case cannot be worn together with a vest or plate carrier.
+[/list]

@@ -33,6 +33,9 @@ Class names
                       no other magazine, so do not leave this one out. It holds the
                       vanilla 7.62x39 rounds.
   AF_ZF4Optic         1.5x scope that fits only the StG 44. Spawns: 2 on the map.
+  AF_WeaponCase_AF7, _M41, _MP40, _P08, _StG44, _M107, _PK
+                      black soft cases, one per AF weapon; each takes only its own weapon. Worn in the
+                      vest slot (the P08 case also on a belt). Spawn empty: 3 of each, Military, Tier 3-4.
   AF_Suppressor_Rifle   suppressor for rifles of every pattern. Spawns: 6 on the map, Military, Tier 3-4.
   AF_Suppressor_Pistol  suppressor for pistols and submachine guns. Spawns: 6, Military and Police.
                       Both last three times as long as the vanilla suppressors.

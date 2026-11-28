@@ -168,6 +168,17 @@ This mod only works on servers that hold a licence. When a server starts, the mo
 [*]The PeaceKeeper is new: its fire modes and round counter have been tested on a local server, not yet on a busy live one.
 [/list]
 
+[h1]AF Weapon Cases[/h1]
+Seven black soft cases, one made for each AF weapon.
+
+[list]
+[*][b]Its own weapon only:[/b] each case is sized to one AF weapon and takes that weapon and nothing else. The weapon keeps its magazine and attachments inside.
+[*][b]Worn across the chest,[/b] slanted, in the vest slot. The P08 pistol case also goes on a belt.
+[*]Matte black, with a zip along the top, zipped pockets, webbing bands, a carry handle and AF in orange.
+[/list]
+
+Class names: [b]AF_WeaponCase_AF7[/b], [b]AF_WeaponCase_M41[/b], [b]AF_WeaponCase_MP40[/b], [b]AF_WeaponCase_P08[/b], [b]AF_WeaponCase_StG44[/b], [b]AF_WeaponCase_M107[/b] and [b]AF_WeaponCase_PK[/b]
+
 [h1]Terms[/h1]
 This mod is the property of Allied Forces. You may [b]NOT[/b]:
 [list]

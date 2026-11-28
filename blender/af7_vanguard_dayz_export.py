@@ -78,6 +78,8 @@ UV_MAX_LENGTH = 0.40   # parts longer than this (metres, along the rifle) are un
 SPEC_BASE, SPEC_METAL, GLOSS_SCALE, CO_SCALE = 0.05, 0.12, 0.75, 0.85
 SPEC_WORN = 0.0      # extra specular where the metal is bare (metal above 0.6), so wear shows as shine
 AO_FLOOR = 0.0       # darkest ambient-shadow value written (0 = as baked)
+FRESH_LOD1 = False   # True: without a bake, build LOD 1 again instead of reading it back from the .p3d (a second
+                     # model of the same mesh in another frame: the worn weapon cases, afsling.py)
 LOD1_EDIT = None     # optional f(lod1, M): a small shape change to LOD 1 kept from the .p3d (no re-bake)
 SOFT_SETS = ()       # texture sets (index) shaded smooth all over in the distance LODs, e.g. a wooden stock
 SOFT_MAX_ANGLE = 80.0  # ... except edges sharper than this (the stock's end faces)
@@ -1565,7 +1567,7 @@ def export(bake=True, tex_size=TEX_SIZE):
     # then move the finished mesh into the M4 frame.
     # Without a new bake, LOD 1 is read back from the existing .p3d. Rebuilding it could shift
     # the automatic unwrap (it depends on every face), and the textures would no longer fit.
-    lod1 = None if bake else lod1_from_p3d(p3d_path, col)
+    lod1 = None if (bake or FRESH_LOD1) else lod1_from_p3d(p3d_path, col)
     if lod1 is not None:
         print("AF7 kept LOD 1 and its UVs from", p3d_path)
         tag_parts_from_build(lod1, col, M)

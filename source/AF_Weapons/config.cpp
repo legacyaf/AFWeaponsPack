@@ -26,7 +26,7 @@ class CfgPatches
 		units[] = {"AF_WeaponRepairKit", "AF_ZF4Optic", "AF_VampirOptic", "AF_IRDotOptic", "AF_Suppressor_Rifle", "AF_Suppressor_Pistol", "AF_M107Scope", "AF_PeaceKeeperStock"};
 		weapons[] = {"AF7_Vanguard", "AF7_Vanguard_Gold", "AFM41_Pathfinder", "AFM41_Pathfinder_Gold", "AF_MP40", "AF_MP40_Gold", "AF_P08", "AF_P08_Gold", "AF_StG44", "AF_StG44_Gold", "AF_M107A1", "AF_PeaceKeeper"};
 		requiredVersion = 0.1;
-		requiredAddons[] = {"DZ_Data", "DZ_Scripts", "DZ_Weapons_Firearms", "DZ_Weapons_Firearms_M4", "DZ_Weapons_Firearms_FAL", "DZ_Weapons_Firearms_MosinNagant", "DZ_Weapons_Firearms_UMP", "DZ_Weapons_Firearms_MP5", "DZ_Weapons_Magazines", "DZ_Pistols", "DZ_Pistols_p1", "DZ_Gear_Tools", "DZ_Weapons_Firearms_AKM", "DZ_Weapons_Optics", "DZ_Weapons_Firearms_SVD", "DZ_Weapons_Projectiles", "DZ_Weapons_Ammunition", "DZ_Weapons_Firearms_SCARH", "DZ_Weapons_Supports"};
+		requiredAddons[] = {"DZ_Data", "DZ_Scripts", "DZ_Weapons_Firearms", "DZ_Weapons_Firearms_M4", "DZ_Weapons_Firearms_FAL", "DZ_Weapons_Firearms_MosinNagant", "DZ_Weapons_Firearms_UMP", "DZ_Weapons_Firearms_MP5", "DZ_Weapons_Magazines", "DZ_Pistols", "DZ_Pistols_p1", "DZ_Gear_Tools", "DZ_Weapons_Firearms_AKM", "DZ_Weapons_Optics", "DZ_Weapons_Firearms_SVD", "DZ_Weapons_Projectiles", "DZ_Weapons_Ammunition", "DZ_Weapons_Firearms_SCARH", "DZ_Weapons_Supports", "DZ_Characters", "DZ_Characters_Backpacks"};
 	};
 };
 
@@ -108,6 +108,7 @@ class CfgWeapons
 	class AF7_Vanguard: M4A1
 	{
 		scope = 2;
+		inventorySlot[] = {"Shoulder", "Melee", "AFCase_AF7"};      // the slots it inherits, and its AF case
 		displayName = "AF-7 Vanguard";
 		descriptionShort = "An Allied Forces multi-calibre assault rifle, built for front-line squads. It has a long, slotted handguard, a skeleton stock and a full-length top rail. It feeds 5.56x45mm from STANAG magazines or .308 Winchester from LAR magazines.";
 		weight = 3200;
@@ -213,6 +214,7 @@ class CfgWeapons
 	class AFM41_Pathfinder: Mosin9130
 	{
 		scope = 2;
+		inventorySlot[] = {"Shoulder", "Melee", "AFCase_M41"};      // the slots it inherits, and its AF case
 		displayName = "AF M41 Pathfinder";
 		descriptionShort = "An Allied Forces bolt-action sniper rifle in the pattern of the early 1940s: a long walnut stock, a turned-down bolt and a five-round internal magazine. It fires 7.62x54mmR, loads from stripper clips and takes the PU scope.";
 		weight = 4000;
@@ -289,6 +291,7 @@ class CfgWeapons
 	class AF_MP40: UMP45
 	{
 		scope = 2;
+		inventorySlot[] = {"Shoulder", "Melee", "AFCase_MP40"};      // the slots it inherits, and its AF case
 		displayName = "AF MP40";
 		descriptionShort = "An Allied Forces submachine gun in the pattern of the early 1940s: a steel tube receiver, bakelite furniture and an under-folding stock. It fires 9x19mm from its own 32-round stick magazine, automatic only, at a slow and steady rate.";
 		weight = 4000;
@@ -388,6 +391,7 @@ class CfgWeapons
 	class AF_P08: P1
 	{
 		scope = 2;
+		inventorySlot[] = {"Pistol", "AFCase_P08"};      // the slots it inherits, and its AF case
 		displayName = "AF P08";
 		descriptionShort = "An Allied Forces service pistol in the pattern of 1908: a toggle-locked action, a slim tapered barrel and a steeply raked grip with checkered walnut panels. It fires 9x19mm from its own 8-round magazine.";
 		weight = 870;
@@ -464,6 +468,7 @@ class CfgWeapons
 	class AF_StG44: AKM
 	{
 		scope = 2;
+		inventorySlot[] = {"Shoulder", "Melee", "AFCase_StG44"};      // the slots it inherits, and its AF case
 		displayName = "AF StG 44";
 		descriptionShort = "An Allied Forces assault rifle in the pattern of 1944: a stamped steel receiver, a beech stock and a long curved 30-round magazine. It fires 7.62x39mm, single shots or automatic at a steady rate. It takes its own ZF4 scope.";
 		weight = 4600;
@@ -529,6 +534,7 @@ class CfgWeapons
 	class AF_M107A1: SVD_Base
 	{
 		scope = 2;
+		inventorySlot[] = {"Shoulder", "Melee", "AFCase_M107"};      // the slots it inherits, and its AF case
 		displayName = "AF M107A1";
 		descriptionShort = "A .50 BMG anti-materiel rifle: recoil-operated, semi-automatic, a 10-round magazine and a built-in 6-12x scope with a rangefinder. Heavy, long and very loud.";
 		model = "\AF_Weapons\afm107\afm107.p3d";
@@ -585,6 +591,7 @@ class CfgWeapons
 	class AF_PeaceKeeper: SCARH_Base
 	{
 		scope = 2;
+		inventorySlot[] = {"Shoulder", "Melee", "AFCase_PK"};      // the slots it inherits, and its AF case
 		displayName = "AF PeaceKeeper";
 		descriptionShort = "The Allied Forces battle rifle in 7.62x51 (.308): semi, 3-round burst and full auto, a live round counter, gold iron sights and a folding AF stock. Takes SCAR-H magazines.";
 		model = "\AF_Weapons\afpk\afpk.p3d";
@@ -666,6 +673,271 @@ class CfgWeapons
 // restored, uses per kit and whether it works on suppressors are server settings (AF_WeaponsPack.json).
 class CfgVehicles
 {
+	// >>> AF weapon cases (generated: see docs/CASES.md)
+	// One soft case per AF weapon, sized to it (blender/afsling.py). Worn slanted across the chest, in the vest slot (owner, 2026-11-28: the chest, then the vest slot).
+	// Each has one slot that only its own weapon has (CfgSlots, and the weapon's inventorySlot[] line), so
+	// nothing else goes in. The weapon is hidden while it is inside: the case is closed.
+	class Clothing;
+	class AF_WeaponCase_Base: Clothing
+	{
+		scope = 0;
+		inventorySlot[] = {"Vest"};
+		itemInfo[] = {"Clothing", "Vest"};
+		rotationFlags = 16;
+		varWetMax = 0.49;
+		heatIsolation = 0.1;
+		repairableWithKits[] = {2};
+		repairCosts[] = {30.0};
+		soundAttType = "Outdoor";
+		hiddenSelections[] = {"camo"};
+	};
+	class AF_WeaponCase_AF7: AF_WeaponCase_Base
+	{
+		scope = 2;
+		displayName = "AF-7 Vanguard Case";
+		descriptionShort = "A black Allied Forces soft case made for the AF-7 Vanguard and nothing else. Zipped pockets, a carry handle and shoulder straps. Worn slanted across the chest, in the vest slot.";
+		model = "\AF_Weapons\afcase\afcase_af7.p3d";
+		attachments[] = {"AFCase_AF7"};
+		itemSize[] = {9, 3};
+		weight = 1100;
+		hiddenSelectionsTextures[] = {"AF_Weapons\afcase\data\afcase_af7_co.paa"};
+		hiddenSelectionsMaterials[] = {"AF_Weapons\afcase\data\afcase_af7.rvmat"};
+		class ClothingTypes
+		{
+			male = "\AF_Weapons\afcase\afcase_af7_back.p3d";
+			female = "\AF_Weapons\afcase\afcase_af7_back.p3d";
+		};
+		class DamageSystem
+		{
+			class GlobalHealth
+			{
+				class Health
+				{
+					hitpoints = 150;
+					healthLevels[] =
+					{
+						{1.0, {"AF_Weapons\afcase\data\afcase_af7.rvmat"}},
+						{0.7, {"AF_Weapons\afcase\data\afcase_af7.rvmat"}},
+						{0.5, {"AF_Weapons\afcase\data\afcase_af7_damage.rvmat"}},
+						{0.3, {"AF_Weapons\afcase\data\afcase_af7_damage.rvmat"}},
+						{0.0, {"AF_Weapons\afcase\data\afcase_af7_destruct.rvmat"}}
+					};
+				};
+			};
+		};
+	};
+	class AF_WeaponCase_M41: AF_WeaponCase_Base
+	{
+		scope = 2;
+		displayName = "AF M41 Pathfinder Case";
+		descriptionShort = "A black Allied Forces soft case made for the AF M41 Pathfinder and nothing else. Zipped pockets, a carry handle and shoulder straps. Worn slanted across the chest, in the vest slot.";
+		model = "\AF_Weapons\afcase\afcase_m41.p3d";
+		attachments[] = {"AFCase_M41"};
+		itemSize[] = {10, 3};
+		weight = 1500;
+		hiddenSelectionsTextures[] = {"AF_Weapons\afcase\data\afcase_m41_co.paa"};
+		hiddenSelectionsMaterials[] = {"AF_Weapons\afcase\data\afcase_m41.rvmat"};
+		class ClothingTypes
+		{
+			male = "\AF_Weapons\afcase\afcase_m41_back.p3d";
+			female = "\AF_Weapons\afcase\afcase_m41_back.p3d";
+		};
+		class DamageSystem
+		{
+			class GlobalHealth
+			{
+				class Health
+				{
+					hitpoints = 150;
+					healthLevels[] =
+					{
+						{1.0, {"AF_Weapons\afcase\data\afcase_m41.rvmat"}},
+						{0.7, {"AF_Weapons\afcase\data\afcase_m41.rvmat"}},
+						{0.5, {"AF_Weapons\afcase\data\afcase_m41_damage.rvmat"}},
+						{0.3, {"AF_Weapons\afcase\data\afcase_m41_damage.rvmat"}},
+						{0.0, {"AF_Weapons\afcase\data\afcase_m41_destruct.rvmat"}}
+					};
+				};
+			};
+		};
+	};
+	class AF_WeaponCase_MP40: AF_WeaponCase_Base
+	{
+		scope = 2;
+		displayName = "AF MP40 Case";
+		descriptionShort = "A black Allied Forces soft case made for the AF MP40 and nothing else. Zipped pockets, a carry handle and shoulder straps. Worn slanted across the chest, in the vest slot.";
+		model = "\AF_Weapons\afcase\afcase_mp40.p3d";
+		attachments[] = {"AFCase_MP40"};
+		itemSize[] = {8, 3};
+		weight = 1000;
+		hiddenSelectionsTextures[] = {"AF_Weapons\afcase\data\afcase_mp40_co.paa"};
+		hiddenSelectionsMaterials[] = {"AF_Weapons\afcase\data\afcase_mp40.rvmat"};
+		class ClothingTypes
+		{
+			male = "\AF_Weapons\afcase\afcase_mp40_back.p3d";
+			female = "\AF_Weapons\afcase\afcase_mp40_back.p3d";
+		};
+		class DamageSystem
+		{
+			class GlobalHealth
+			{
+				class Health
+				{
+					hitpoints = 150;
+					healthLevels[] =
+					{
+						{1.0, {"AF_Weapons\afcase\data\afcase_mp40.rvmat"}},
+						{0.7, {"AF_Weapons\afcase\data\afcase_mp40.rvmat"}},
+						{0.5, {"AF_Weapons\afcase\data\afcase_mp40_damage.rvmat"}},
+						{0.3, {"AF_Weapons\afcase\data\afcase_mp40_damage.rvmat"}},
+						{0.0, {"AF_Weapons\afcase\data\afcase_mp40_destruct.rvmat"}}
+					};
+				};
+			};
+		};
+	};
+	class AF_WeaponCase_P08: AF_WeaponCase_Base
+	{
+		scope = 2;
+		displayName = "AF P08 Case";
+		descriptionShort = "A black Allied Forces soft case made for the AF P08 and nothing else. Zipped pockets, a carry handle and shoulder straps. Worn slanted across the chest, in the vest slot.";
+		model = "\AF_Weapons\afcase\afcase_p08.p3d";
+		attachments[] = {"AFCase_P08"};
+		inventorySlot[] = {"Vest", "Belt_Right"};      // also on a belt, in place of a holster (small cases only)
+		itemSize[] = {3, 2};
+		weight = 350;
+		hiddenSelectionsTextures[] = {"AF_Weapons\afcase\data\afcase_p08_co.paa"};
+		hiddenSelectionsMaterials[] = {"AF_Weapons\afcase\data\afcase_p08.rvmat"};
+		class ClothingTypes
+		{
+			male = "\AF_Weapons\afcase\afcase_p08_back.p3d";
+			female = "\AF_Weapons\afcase\afcase_p08_back.p3d";
+		};
+		class DamageSystem
+		{
+			class GlobalHealth
+			{
+				class Health
+				{
+					hitpoints = 150;
+					healthLevels[] =
+					{
+						{1.0, {"AF_Weapons\afcase\data\afcase_p08.rvmat"}},
+						{0.7, {"AF_Weapons\afcase\data\afcase_p08.rvmat"}},
+						{0.5, {"AF_Weapons\afcase\data\afcase_p08_damage.rvmat"}},
+						{0.3, {"AF_Weapons\afcase\data\afcase_p08_damage.rvmat"}},
+						{0.0, {"AF_Weapons\afcase\data\afcase_p08_destruct.rvmat"}}
+					};
+				};
+			};
+		};
+	};
+	class AF_WeaponCase_StG44: AF_WeaponCase_Base
+	{
+		scope = 2;
+		displayName = "AF StG 44 Case";
+		descriptionShort = "A black Allied Forces soft case made for the AF StG 44 and nothing else. Zipped pockets, a carry handle and shoulder straps. Worn slanted across the chest, in the vest slot.";
+		model = "\AF_Weapons\afcase\afcase_stg44.p3d";
+		attachments[] = {"AFCase_StG44"};
+		itemSize[] = {9, 3};
+		weight = 1100;
+		hiddenSelectionsTextures[] = {"AF_Weapons\afcase\data\afcase_stg44_co.paa"};
+		hiddenSelectionsMaterials[] = {"AF_Weapons\afcase\data\afcase_stg44.rvmat"};
+		class ClothingTypes
+		{
+			male = "\AF_Weapons\afcase\afcase_stg44_back.p3d";
+			female = "\AF_Weapons\afcase\afcase_stg44_back.p3d";
+		};
+		class DamageSystem
+		{
+			class GlobalHealth
+			{
+				class Health
+				{
+					hitpoints = 150;
+					healthLevels[] =
+					{
+						{1.0, {"AF_Weapons\afcase\data\afcase_stg44.rvmat"}},
+						{0.7, {"AF_Weapons\afcase\data\afcase_stg44.rvmat"}},
+						{0.5, {"AF_Weapons\afcase\data\afcase_stg44_damage.rvmat"}},
+						{0.3, {"AF_Weapons\afcase\data\afcase_stg44_damage.rvmat"}},
+						{0.0, {"AF_Weapons\afcase\data\afcase_stg44_destruct.rvmat"}}
+					};
+				};
+			};
+		};
+	};
+	class AF_WeaponCase_M107: AF_WeaponCase_Base
+	{
+		scope = 2;
+		displayName = "AF M107A1 Case";
+		descriptionShort = "A black Allied Forces soft case made for the AF M107A1 and nothing else. Zipped pockets, a carry handle and shoulder straps. Worn slanted across the chest, in the vest slot.";
+		model = "\AF_Weapons\afcase\afcase_m107.p3d";
+		attachments[] = {"AFCase_M107"};
+		itemSize[] = {10, 4};
+		weight = 1900;
+		hiddenSelectionsTextures[] = {"AF_Weapons\afcase\data\afcase_m107_co.paa"};
+		hiddenSelectionsMaterials[] = {"AF_Weapons\afcase\data\afcase_m107.rvmat"};
+		class ClothingTypes
+		{
+			male = "\AF_Weapons\afcase\afcase_m107_back.p3d";
+			female = "\AF_Weapons\afcase\afcase_m107_back.p3d";
+		};
+		class DamageSystem
+		{
+			class GlobalHealth
+			{
+				class Health
+				{
+					hitpoints = 150;
+					healthLevels[] =
+					{
+						{1.0, {"AF_Weapons\afcase\data\afcase_m107.rvmat"}},
+						{0.7, {"AF_Weapons\afcase\data\afcase_m107.rvmat"}},
+						{0.5, {"AF_Weapons\afcase\data\afcase_m107_damage.rvmat"}},
+						{0.3, {"AF_Weapons\afcase\data\afcase_m107_damage.rvmat"}},
+						{0.0, {"AF_Weapons\afcase\data\afcase_m107_destruct.rvmat"}}
+					};
+				};
+			};
+		};
+	};
+	class AF_WeaponCase_PK: AF_WeaponCase_Base
+	{
+		scope = 2;
+		displayName = "AF PeaceKeeper Case";
+		descriptionShort = "A black Allied Forces soft case made for the AF PeaceKeeper and nothing else. Zipped pockets, a carry handle and shoulder straps. Worn slanted across the chest, in the vest slot.";
+		model = "\AF_Weapons\afcase\afcase_pk.p3d";
+		attachments[] = {"AFCase_PK"};
+		itemSize[] = {9, 3};
+		weight = 1200;
+		hiddenSelectionsTextures[] = {"AF_Weapons\afcase\data\afcase_pk_co.paa"};
+		hiddenSelectionsMaterials[] = {"AF_Weapons\afcase\data\afcase_pk.rvmat"};
+		class ClothingTypes
+		{
+			male = "\AF_Weapons\afcase\afcase_pk_back.p3d";
+			female = "\AF_Weapons\afcase\afcase_pk_back.p3d";
+		};
+		class DamageSystem
+		{
+			class GlobalHealth
+			{
+				class Health
+				{
+					hitpoints = 150;
+					healthLevels[] =
+					{
+						{1.0, {"AF_Weapons\afcase\data\afcase_pk.rvmat"}},
+						{0.7, {"AF_Weapons\afcase\data\afcase_pk.rvmat"}},
+						{0.5, {"AF_Weapons\afcase\data\afcase_pk_damage.rvmat"}},
+						{0.3, {"AF_Weapons\afcase\data\afcase_pk_damage.rvmat"}},
+						{0.0, {"AF_Weapons\afcase\data\afcase_pk_destruct.rvmat"}}
+					};
+				};
+			};
+		};
+	};
+	// <<< AF weapon cases
 	// The PeaceKeeper's AF stock: matte black with the orange trim, on the vanilla SCAR stock slot (so it
 	// also fits the vanilla SCAR-H, and vanilla SCAR stocks fit the PeaceKeeper). The rifle spawns with it.
 	class SCAR_StockBttstck;
@@ -1186,6 +1458,50 @@ class CfgMagazines
 // The scope slot only the AF StG 44 has, so its scope fits nothing else and other scopes do not fit it.
 class CfgSlots
 {
+	// >>> AF weapon case slots (generated)
+	class Slot_AFCase_AF7
+	{
+		name = "AFCase_AF7";
+		displayName = "AF-7 Vanguard";
+		ghostIcon = "set:dayz_inventory image:shoulderleft";
+	};
+	class Slot_AFCase_M41
+	{
+		name = "AFCase_M41";
+		displayName = "AF M41 Pathfinder";
+		ghostIcon = "set:dayz_inventory image:shoulderleft";
+	};
+	class Slot_AFCase_MP40
+	{
+		name = "AFCase_MP40";
+		displayName = "AF MP40";
+		ghostIcon = "set:dayz_inventory image:shoulderleft";
+	};
+	class Slot_AFCase_P08
+	{
+		name = "AFCase_P08";
+		displayName = "AF P08";
+		ghostIcon = "set:dayz_inventory image:shoulderleft";
+	};
+	class Slot_AFCase_StG44
+	{
+		name = "AFCase_StG44";
+		displayName = "AF StG 44";
+		ghostIcon = "set:dayz_inventory image:shoulderleft";
+	};
+	class Slot_AFCase_M107
+	{
+		name = "AFCase_M107";
+		displayName = "AF M107A1";
+		ghostIcon = "set:dayz_inventory image:shoulderleft";
+	};
+	class Slot_AFCase_PK
+	{
+		name = "AFCase_PK";
+		displayName = "AF PeaceKeeper";
+		ghostIcon = "set:dayz_inventory image:shoulderleft";
+	};
+	// <<< AF weapon case slots
 	class Slot_weaponOpticsAFM107
 	{
 		name = "weaponOpticsAFM107";

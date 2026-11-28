@@ -1,0 +1,115 @@
+Case probe, 2026-11-28 13:13 (test/AFCaseProbe.ChernarusPlus, DayZDiag 1.30.164289, offline).
+Printed through the public script API: bone positions of a standing player in its model space, the belts'
+slots, where worn and attached items report themselves, and slot names. Car wheel and door slots left out.
+A later run of the same mission (14:11) added the vanilla weapons' slots, copied at the end.
+
+player position 4660, 339.001, 10330 direction 0, 0, 1
+bone Pelvis index 344044280 model -0.0186207, 0.996306, -0.0152288 world-in-model -0.0185547, 0.996307, -0.015625
+bone Spine index 274676164 model -0.0188386, 1.0263, -0.0150904 world-in-model -0.019043, 1.02631, -0.0146484
+bone Spine1 index 474378869 model -0.0153687, 1.05602, -0.0172631 world-in-model -0.0151367, 1.05603, -0.0175781
+bone Spine2 index 474378870 model -0.010495, 1.13259, -0.0255741 world-in-model -0.0102539, 1.1326, -0.0253906
+bone Spine3 index 474378871 model -0.0096714, 1.23199, -0.0426419 world-in-model -0.00976563, 1.23199, -0.0429688
+bone Neck index 2090540038 model 0.0154603, 1.48348, -0.0065543 world-in-model 0.015625, 1.48349, -0.00683594
+bone Neck1 index 268344567 model 0.0185737, 1.55753, 0.0123535 world-in-model 0.0185547, 1.55753, 0.0126953
+bone Head index 2090324343 model 0.0196425, 1.60988, 0.0291759 world-in-model 0.0195313, 1.60989, 0.0292969
+bone LeftShoulder index 1948566454 model 0.00947616, 1.38088, 0.021057 world-in-model 0.00927734, 1.38089, 0.0214844
+bone RightShoulder index 1623458921 model 0.028324, 1.37995, 0.0144321 world-in-model 0.0283203, 1.37994, 0.0146484
+bone LeftArm index 1885426032 model -0.140799, 1.42913, 0.0304688 world-in-model -0.140625, 1.42914, 0.0302734
+bone RightArm index 998610499 model 0.152185, 1.42035, -0.0751585 world-in-model 0.152344, 1.42035, -0.0751953
+bone LeftUpLeg index 258230253 model -0.105712, 0.915423, 0.0384558 world-in-model -0.105469, 0.915436, 0.0380859
+bone RightUpLeg index 883756416 model 0.0696324, 0.917195, -0.0696518 world-in-model 0.0698242, 0.917206, -0.0693359
+bone LeftLeg index 1885437576 model -0.136622, 0.507612, 0.169333 world-in-model -0.136719, 0.507599, 0.168945
+bone RightLeg index 998622043 model 0.112524, 0.498742, -0.0110821 world-in-model 0.112305, 0.498749, -0.0107422
+bone LeftFoot index 2089693512 model -0.163007, 0.10467, 0.138247 world-in-model -0.163086, 0.104675, 0.138672
+bone RightFoot not found
+bone pelvis index 344044280 model -0.0186207, 0.996306, -0.0152288 world-in-model -0.0185547, 0.996307, -0.015625
+bone spine3 index 474378871 model -0.0096714, 1.23199, -0.0426419 world-in-model -0.00976563, 1.23199, -0.0429688
+player box -0.8, -0.1, -1.15 .. 0.8, 1.9, 1.05
+CfgVehicles MilitaryBelt attachments = [Belt_Back][Belt_Right][Belt_Left] |
+CfgVehicles MilitaryBelt inventorySlot = [Hips] |
+CfgVehicles CivilianBelt attachments = [Belt_Back][Belt_Right][Belt_Left] |
+CfgVehicles CivilianBelt inventorySlot = [Hips] |
+CfgVehicles RopeBelt attachments = [Knife] |
+CfgVehicles RopeBelt inventorySlot = [Hips] |
+CfgVehicles TaloonBag_Blue inventorySlot = [Back] |
+CfgVehicles TaloonBag_Blue attachments = [Chemlight][WalkieTalkie][Backpack_1][NBCBag] |
+CfgVehicles AssaultBag_Black inventorySlot = [Back] |
+CfgVehicles AssaultBag_Black attachments = [Chemlight][WalkieTalkie][Backpack_1][NBCBag] |
+CfgVehicles Canteen inventorySlot = [Belt_Left][DirectCookingA][DirectCookingB][DirectCookingC] |
+CfgVehicles Canteen attachments =  |
+CfgVehicles NylonKnifeSheath inventorySlot = [Belt_Back] |
+CfgVehicles NylonKnifeSheath attachments = [Knife] |
+CfgVehicles PlateCarrierHolster inventorySlot = [VestHolster][Belt_Right] |
+CfgVehicles PlateCarrierHolster attachments = [Pistol] |
+CfgVehicles M4A1 inventorySlot =  |
+CfgVehicles M4A1 attachments =  |
+CfgVehicles TaloonBag_Blue itemSize = [4][5] |
+CfgVehicles TaloonBag_Blue itemsCargoSize = [6][5] |
+CfgWeapons M4A1 inventorySlot = [Shoulder][Melee] |
+CfgWeapons AF7_Vanguard inventorySlot = [Shoulder][Melee] |
+belt (MilitaryBelt) slot Hips
+belt (MilitaryBelt) origin = 0, 0, 0
+belt (MilitaryBelt) x axis = 1, 0, 0
+belt (MilitaryBelt) y axis = 0, 1, 0
+belt (MilitaryBelt) z axis = 0, 0, 1
+belt (MilitaryBelt) box -0.279267, -0.113493, -0.620959 .. 0.660141, 1.24842, 0.260004
+on belt (Canteen) slot Belt_Left
+on belt (Canteen) origin = 0, 0, 0
+on belt (Canteen) x axis = 1, 0, 0
+on belt (Canteen) y axis = 0, 1, 0
+on belt (Canteen) z axis = 0, 0, 1
+on belt (Canteen) box -0.105234, -0.135483, -0.0674142 .. 0.102217, 0.140812, 0.388206
+on belt (NylonKnifeSheath) slot Belt_Back
+on belt (NylonKnifeSheath) origin = 0, 0, 0
+on belt (NylonKnifeSheath) x axis = 1, 0, 0
+on belt (NylonKnifeSheath) y axis = 0, 1, 0
+on belt (NylonKnifeSheath) z axis = 0, 0, 1
+on belt (NylonKnifeSheath) box -0.176116, -0.158609, -0.180494 .. 0.231904, 0.223396, -0.113812
+on belt (PlateCarrierHolster) slot Belt_Right
+on belt (PlateCarrierHolster) origin = 0, 0, 0
+on belt (PlateCarrierHolster) x axis = 1, 0, 0
+on belt (PlateCarrierHolster) y axis = 0, 1, 0
+on belt (PlateCarrierHolster) z axis = 0, 0, 1
+on belt (PlateCarrierHolster) box -0.101689, -0.00216386, -0.358345 .. 0.151641, 0.405331, 0.0762121
+on belt FAILED
+backpack (TaloonBag_Blue) slot Back
+backpack (TaloonBag_Blue) origin = 0, 0, 0
+backpack (TaloonBag_Blue) x axis = 1, 0, 0
+backpack (TaloonBag_Blue) y axis = 0, 1, 0
+backpack (TaloonBag_Blue) z axis = 0, 0, 1
+backpack (TaloonBag_Blue) box -0.268986, -0.175707, -0.584664 .. 0.408095, 1.93278, 0.218243
+rifle on the body (M4A1) slot Shoulder
+rifle on the body (M4A1) origin = -0.154297, 1.26901, -0.158203
+rifle on the body (M4A1) x axis = -0.115234, -0.991089, -0.0673828
+rifle on the body (M4A1) y axis = -0.839355, 0.0607605, 0.540039
+rifle on the body (M4A1) z axis = -0.530762, 0.118652, -0.838867
+rifle on the body (M4A1) box -0.879171, -0.213439, -0.274823 .. 0.862884, 0.575512, 0.616213
+second rifle on the body (AKM) slot Melee
+second rifle on the body (AKM) origin = 0.015625, 1.16663, -0.291992
+second rifle on the body (AKM) x axis = -0.0551758, -0.990234, -0.12793
+second rifle on the body (AKM) y axis = 0.73877, -0.126678, 0.662109
+second rifle on the body (AKM) z axis = -0.671875, -0.0581055, 0.738281
+second rifle on the body (AKM) box -2.54523, -0.359516, -1.20114 .. 1.81909, 0.626272, 1.07976
+slot class Slot_Shoulder name Shoulder
+slot class Slot_Melee name Melee
+slot class Slot_Back name Back
+slot class Slot_Hips name Hips
+slot class Slot_VestBackpack name VestBackpack
+slot class Slot_EngineBelt name EngineBelt
+slot class Slot_Belt_Left name Belt_Left
+slot class Slot_Belt_Right name Belt_Right
+slot class Slot_Belt_Back name Belt_Back
+slot class Slot_Backpack_1 name Backpack_1
+DONE
+
+Vanilla weapons' slots (run of 14:11):
+CfgWeapons Mosin9130 inventorySlot = [Shoulder][Melee]
+CfgWeapons UMP45 inventorySlot = [Shoulder][Melee]
+CfgWeapons P1 inventorySlot = [Pistol]
+CfgWeapons AKM inventorySlot = [Shoulder][Melee]
+CfgWeapons SCARH inventorySlot = [Shoulder][Melee]
+CfgWeapons FAL inventorySlot = [Shoulder][Melee]
+CfgWeapons SVD inventorySlot = [Shoulder][Melee]
+CfgWeapons Winchester70 inventorySlot = [Shoulder][Melee]
+CfgWeapons MP5K inventorySlot = [Shoulder][Melee]
+CfgWeapons FNX45 inventorySlot = [Pistol]
