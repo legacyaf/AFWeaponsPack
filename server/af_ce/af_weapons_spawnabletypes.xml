@@ -78,6 +78,12 @@
             <item name="AF_ZF4Optic" chance="1.00"/>
         </attachments>
     </type>
+    <!-- The Vampir night scope: half spawn with a 9 V battery fitted. -->
+    <type name="AF_VampirOptic">
+        <attachments chance="0.50">
+            <item name="Battery9V" chance="1.00"/>
+        </attachments>
+    </type>
     <!-- The M107A1 brings its own scope (fixed to the rifle); half spawn with a magazine. -->
     <type name="AF_M107A1">
         <attachments chance="0.50">

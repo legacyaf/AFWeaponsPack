@@ -23,7 +23,7 @@ class CfgPatches
 {
 	class AF_Weapons
 	{
-		units[] = {"AF_WeaponRepairKit", "AF_ZF4Optic", "AF_M107Scope", "AF_PeaceKeeperStock"};
+		units[] = {"AF_WeaponRepairKit", "AF_ZF4Optic", "AF_VampirOptic", "AF_M107Scope", "AF_PeaceKeeperStock"};
 		weapons[] = {"AF7_Vanguard", "AF7_Vanguard_Gold", "AFM41_Pathfinder", "AFM41_Pathfinder_Gold", "AF_MP40", "AF_MP40_Gold", "AF_P08", "AF_P08_Gold", "AF_StG44", "AF_StG44_Gold", "AF_M107A1", "AF_PeaceKeeper"};
 		requiredVersion = 0.1;
 		requiredAddons[] = {"DZ_Data", "DZ_Scripts", "DZ_Weapons_Firearms", "DZ_Weapons_Firearms_M4", "DZ_Weapons_Firearms_FAL", "DZ_Weapons_Firearms_MosinNagant", "DZ_Weapons_Firearms_UMP", "DZ_Weapons_Firearms_MP5", "DZ_Weapons_Magazines", "DZ_Pistols", "DZ_Pistols_p1", "DZ_Gear_Tools", "DZ_Weapons_Firearms_AKM", "DZ_Weapons_Optics", "DZ_Weapons_Firearms_SVD", "DZ_Weapons_Projectiles", "DZ_Weapons_Ammunition", "DZ_Weapons_Firearms_SCARH", "DZ_Weapons_Supports"};
@@ -481,6 +481,9 @@ class CfgWeapons
 		attachments[] = {"weaponWrap", "weaponOpticsAFStG", "weaponMuzzleAK", "suppressorImpro"};
 		// hide_sight (index 3): the front sight post and hood, hidden while the scope is fitted (AF_StG44.c).
 		hiddenSelections[] = {"camo", "hide_barrel", "camo1", "hide_sight"};
+		// The script hides by this list (SetSimpleHiddenSelectionState): the muzzle nut as on the AKM, and the
+		// front sight while a scope is fitted. Without the list the front sight stayed in view (2026-11-27).
+		simpleHiddenSelections[] = {"hide_barrel", "hide_sight"};
 		hiddenSelectionsTextures[] = {"AF_Weapons\afstg44\data\afstg44_body_co.paa", "AF_Weapons\afstg44\data\afstg44_body_co.paa", "AF_Weapons\afstg44\data\afstg44_wood_co.paa", "AF_Weapons\afstg44\data\afstg44_body_co.paa"};
 		hiddenSelectionsMaterials[] = {"AF_Weapons\afstg44\data\afstg44_body.rvmat", "AF_Weapons\afstg44\data\afstg44_body.rvmat", "AF_Weapons\afstg44\data\afstg44_wood.rvmat", "AF_Weapons\afstg44\data\afstg44_body.rvmat"};
 
@@ -811,6 +814,65 @@ class CfgVehicles
 			distanceZoomMin = 100;
 			distanceZoomMax = 800;
 			discreteDistance[] = {100, 200, 300, 400, 500, 600, 700, 800};
+			discreteDistanceInitIndex = 0;
+			PPMaskProperties[] = {0.5, 0.5, 0.35, 0.05};
+			PPLensProperties[] = {0.5, 0.15, 0, 0};
+			PPBlurProperties = 0.2;
+		};
+	};
+
+	// The AF StG 44's night scope, in the pattern of the infrared sights of 1945: an image-converter
+	// scope with an infrared lamp above it. It inherits the vanilla night-vision scope (KazuarOptic):
+	// its night picture, its day filter (the "switch mode" action), its 9 V battery and the power it
+	// draws. Its own model, view and reticle. It takes the same rail as the ZF4 and fits only the StG 44.
+	class KazuarOptic;
+	class AF_VampirOptic: KazuarOptic
+	{
+		scope = 2;
+		displayName = "AF Vampir Night Scope";
+		descriptionShort = "An infrared night sight made for the AF StG 44: a 3x image-converter scope with an infrared lamp above it and a power box on the side. It needs a 9 V battery. Heavy and bulky. It fits no other weapon.";
+		model = "\AF_Weapons\afstg44\afvampir.p3d";
+		weight = 2300;
+		itemSize[] = {4, 3};
+		inventorySlot[] = {"weaponOpticsAFStG"};
+		memoryPointCamera = "eyeScope";
+		cameraDir = "cameraDir";
+		hiddenSelections[] = {"camo"};
+		hiddenSelectionsTextures[] = {"AF_Weapons\afstg44\data\afvampir_co.paa"};
+		hiddenSelectionsMaterials[] = {"AF_Weapons\afstg44\data\afvampir.rvmat"};
+		class DamageSystem
+		{
+			class GlobalHealth
+			{
+				class Health
+				{
+					hitpoints = 50;
+					healthLevels[] =
+					{
+						{1.0, {"AF_Weapons\afstg44\data\afvampir.rvmat"}},
+						{0.7, {"AF_Weapons\afstg44\data\afvampir.rvmat"}},
+						{0.5, {"AF_Weapons\afstg44\data\afvampir_damage.rvmat"}},
+						{0.3, {"AF_Weapons\afstg44\data\afvampir_damage.rvmat"}},
+						{0.0, {"AF_Weapons\afstg44\data\afvampir_destruct.rvmat"}}
+					};
+				};
+			};
+		};
+		// The view is the model itself (like the ZF4), not the vanilla scope's flat picture.
+		class OpticsInfo
+		{
+			memoryPointCamera = "eyeScope";
+			cameraDir = "cameraDir";
+			modelOptics = "-";
+			opticsDisablePeripherialVision = 0.67;
+			opticsFlare = 1;
+			opticsPPEffects[] = {"OpticsCHAbera1"};
+			opticsZoomMin = "0.3926/3";
+			opticsZoomMax = "0.3926/3";
+			opticsZoomInit = "0.3926/3";
+			distanceZoomMin = 100;
+			distanceZoomMax = 300;
+			discreteDistance[] = {100, 200, 300};
 			discreteDistanceInitIndex = 0;
 			PPMaskProperties[] = {0.5, 0.5, 0.35, 0.05};
 			PPLensProperties[] = {0.5, 0.15, 0, 0};

@@ -182,6 +182,26 @@ Owner: "we dont want strong" mod quality, but the level of a professional DayZ t
 
 **Levels pass after the in-game review (owner's go-ahead; no bake).** In game the final bake read as an even dark matte beside the vanilla AKM. Measured on the AKM's own maps (texels with colour above 0.03): specular p5/p50/p95 0.00/0.18/0.95 and gloss 0.43/0.62/0.90; ours were 0.075/0.114/0.180 and 0.44/0.59/0.76. (Over all texels, black ones included, the AKM's specular median is 0.118, the figure quoted earlier in this file; its spread is what we had missed.) `blender/afstg44_levels.py` remaps the baked steel maps of the rifle, magazine and scope from the committed bake: a shine score (specular and gloss by rank, dimmed by the ambient shadow) is mapped onto the AKM's spread (median 0.18, 95th percentile 0.72), the upper half of the gloss is stretched to 0.90, and the cavities are darkened with the median colour kept. Body after: specular 0.030/0.180/0.720, gloss 0.443/0.588/0.900, colour 0.064/0.127/0.256. A mid-scale contrast step (blurring the sheet) was tried and dropped: the blur crossed UV-island borders and left rectangular light patches. In game (17:45, noon, overcast, evening, morning): the receiver top catches the light along its length and the steel shows light and dark mottling, much closer to the AKM beside it (`docs/img/stg_light_close.jpg`, `stg_light_vs_akm.jpg`). The Blender previews cannot show this: they turn high specular into a black mirror.
 
+## AF Vampir night scope (2026-11-27)
+
+Owner: "Do the nightscope". A second optic for the StG 44, in the pattern of the infrared sights of 1945.
+
+| | |
+|---|---|
+| Class | `AF_VampirOptic` (config and script inherit the vanilla `KazuarOptic`) |
+| Slot | `weaponOpticsAFStG`, the ZF4's: one or the other, and it fits no other weapon |
+| Power | a 9 V battery (vanilla `Battery9V`, slot `BatteryD`), drawn as the vanilla night scope draws it |
+| View | 3x, night picture with a charged battery, day filter through the vanilla "switch mode" action, black without a battery; zero 100 to 300 m |
+| Size | 2.3 kg, 4 x 3 in the inventory; LOD 1 11,484 triangles, one 2048 texture set (`afvampir`) |
+| Files | `blender/afvampir.py` (model, export, reticle), `source/AF_Weapons/afstg44/afvampir.p3d`, `data/afvampir*` |
+| Loot | 1 on the map, Military, Tier 4; half spawn with a battery (`server/af_ce`) |
+
+- **Model:** image-converter scope with a rubber eyecup and a knurled focus ring, an infrared lamp in a dish with a dark red filter above it, a power box on the left with a screw cap, a switch and a cable to the lamp. It clamps to the ZF4's rail; its axis is 14 mm above the scope proxy so the objective clears the rear sight.
+- **The view is the model itself** (`modelOptics = "-"`), not the vanilla scope's flat picture. The sight is hollow, so the picture is what the eye sees through the far opening: the bore widens in a straight line from the eyepiece to the objective, and our own reticle picture (`afvampir_reticle_ca.paa`: a pointed post and two side bars) is black outside its clear circle, which gives the round picture. First run: the bore was stepped and its walls faced outwards, so the view showed the inside of the sight and the parts outside it.
+- **Measured in game** (`test/AFVampirTest`, the game's own camera): night mode at noon and at night `working=true`, `nvType=8`; day filter `nvType=7`; battery out `working=false`, `nvType=5`, black picture. It does not fit an AKM, and a ZF4 does not fit beside it. Pictures: `docs/img/vampir_ingame_*.png`.
+- **Front sight bug found and fixed.** The front sight hood stayed in view with any scope fitted: the script hid `hide_sight` by its index in `hiddenSelections`, but `SetSimpleHiddenSelectionState` works on `simpleHiddenSelections`, and `model.cfg` did not list the section. The config now has `simpleHiddenSelections[] = {"hide_barrel", "hide_sight"}`, the script uses index 1 and `model.cfg` lists `hide_sight`. Checked in the same test: the hood is gone with the night scope fitted, in the view and on the ground.
+- **Not done:** the lamp does not light up (no glow, no beam); the battery is not drawn on the model; the steel of the lamp reads a little brighter than the rifle's in noon sun; not tried on a server with a second player.
+
 ## What still has to be checked in game
 
 Hand fit on the grip and handguard, magazine fit and the reload, bolt travel through the port, the iron-sight picture, the scope view (eye point, reticle, lens), suppressor positions, both finishes under game lighting, and that the vanilla AKM magazine and PU scope are refused. The test mission covers all of these. It waits until the AF Content Factory session can spare the game (owner's rule, 2026-11-21).

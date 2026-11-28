@@ -68,9 +68,10 @@ An assault rifle in the pattern of 1944, with its own model, textures, magazine 
 [*][b]Handling:[/b] uses the AKM animations and sounds, with a third less recoil.
 [*]Stamped steel receiver with pressed flutes, spot welds and markings, a stamped handguard with cooling holes, and a beech stock.
 [*]Wear where hands, sling and kit rub.
+[*][b]AF Vampir night scope:[/b] a 3x infrared night sight with its lamp and power box, for the StG 44 only. It needs a 9 V battery.
 [/list]
 
-Class names: [b]AF_StG44[/b], [b]AF_StG44_Gold[/b], the magazine [b]Mag_AFStG44_30Rnd[/b] and the scope [b]AF_ZF4Optic[/b]
+Class names: [b]AF_StG44[/b], [b]AF_StG44_Gold[/b], the magazine [b]Mag_AFStG44_30Rnd[/b] and the scopes [b]AF_ZF4Optic[/b] and [b]AF_VampirOptic[/b]
 
 [h1]AF M107A1[/h1]
 A .50 BMG anti-materiel rifle with its own model, textures, magazine, rounds and scope.

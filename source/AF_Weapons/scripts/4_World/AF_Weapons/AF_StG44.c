@@ -30,9 +30,9 @@ class AF_StG44 : AKM
 		GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(AF_CheckLicense, 5000, false);
 	}
 
-	//! The front sight (hiddenSelections index 3, "hide_sight") sat in the middle of the scope view, so it
+	//! The front sight (simpleHiddenSelections index 1, "hide_sight") sat in the middle of the scope view, so it
 	//! is hidden while the scope is on and shown again when it comes off.
-	static const int AF_SIGHT_SELECTION = 3;
+	static const int AF_SIGHT_SELECTION = 1;      // index in simpleHiddenSelections (config.cpp)
 
 	void AF_UpdateFrontSight()
 	{

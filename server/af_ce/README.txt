@@ -33,6 +33,8 @@ Class names
                       no other magazine, so do not leave this one out. It holds the
                       vanilla 7.62x39 rounds.
   AF_ZF4Optic         1.5x scope that fits only the StG 44. Spawns: 2 on the map.
+  AF_VampirOptic      3x night scope that fits only the StG 44. Spawns: 1 on the map, Military,
+                      Tier 4. It needs a 9 V battery (vanilla Battery9V); half spawn with one.
   AF_M107A1           .50 BMG anti-materiel rifle. Spawns: 2 on the map, Military, Tier 4.
                       Its 6-12x scope is built in; half spawn with their magazine fitted.
   Mag_AFM107_10Rnd    the M107A1's 10-round magazine. Spawns: 4 on the map. The M107A1 takes

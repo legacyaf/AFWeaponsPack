@@ -1,0 +1,190 @@
+﻿==== KazuarOptic : ItemOptics_Base
+CfgVehicles KazuarOptic scope = 2 | 2
+CfgVehicles KazuarOptic displayName = $STR_cfgvehicles_1PN51Optic0 | 0
+CfgVehicles KazuarOptic descriptionShort = $STR_cfgvehicles_1PN51Optic1 | 0
+CfgVehicles KazuarOptic model = \DZ\weapons\attachments\optics\optic_1PN51.p3d | 0
+CfgVehicles KazuarOptic debug_ItemCategory = 3 | 3
+CfgVehicles KazuarOptic attachments = [BatteryD]
+CfgVehicles KazuarOptic animClass = Binoculars | 0
+CfgVehicles KazuarOptic rotationFlags = 17 | 17
+CfgVehicles KazuarOptic reversed = 0 | 0
+CfgVehicles KazuarOptic weight = 2000 | 2000
+CfgVehicles KazuarOptic itemSize = [3][3]
+CfgVehicles KazuarOptic inventorySlot = [weaponOpticsAK]
+CfgVehicles KazuarOptic simulation = itemoptics | 0
+CfgVehicles KazuarOptic recoilModifier = [1][1][1]
+CfgVehicles KazuarOptic swayModifier = [1][1][1]
+CfgVehicles KazuarOptic memoryPointCamera = eyeScope_temp | 0
+CfgVehicles KazuarOptic cameraDir = cameraDir | 0
+CfgVehicles KazuarOptic NVOptic = 1 | 1
+CfgVehicles KazuarOptic repairableWithKits = 
+CfgVehicles KazuarOptic repairCosts = 
+CfgVehicles KazuarOptic hiddenSelections = [camo]
+CfgVehicles KazuarOptic hiddenSelectionsTextures = [dz\weapons\attachments\optics\data\optic_1pn-51_co.paa]
+CfgVehicles KazuarOptic hiddenSelectionsMaterials = [dz\weapons\attachments\optics\data\optic_1pn-51.rvmat]
+CfgVehicles KazuarOptic DamageSystem {class}
+CfgVehicles KazuarOptic DamageSystem GlobalHealth {class}
+CfgVehicles KazuarOptic DamageSystem GlobalHealth Health {class}
+CfgVehicles KazuarOptic DamageSystem GlobalHealth Health hitpoints = 30 | 30
+CfgVehicles KazuarOptic DamageSystem GlobalHealth Health healthLevels = [][][][][]
+CfgVehicles KazuarOptic OpticsInfo {class}
+CfgVehicles KazuarOptic OpticsInfo memoryPointCamera = eyeScope_temp | 0
+CfgVehicles KazuarOptic OpticsInfo cameraDir = cameraDir | 0
+CfgVehicles KazuarOptic OpticsInfo useModelOptics = 1 | 1
+CfgVehicles KazuarOptic OpticsInfo modelOptics = \DZ\weapons\attachments\optics\1PN51_opticview.p3d | 0
+CfgVehicles KazuarOptic OpticsInfo preloadOpticType = Preload2DOptic_1PN51 | 0
+CfgVehicles KazuarOptic OpticsInfo opticsDisablePeripherialVision = 0.67 | 0.67
+CfgVehicles KazuarOptic OpticsInfo opticsFlare = 1 | 1
+CfgVehicles KazuarOptic OpticsInfo opticsPPEffects = [OpticsCHAbera3][OpticsBlur1]
+CfgVehicles KazuarOptic OpticsInfo opticsZoomMin = 0.3926/3.5 | 0
+CfgVehicles KazuarOptic OpticsInfo opticsZoomMax = 0.3926/3.5 | 0
+CfgVehicles KazuarOptic OpticsInfo opticsZoomInit = 0.3926/3.5 | 0
+CfgVehicles KazuarOptic OpticsInfo distanceZoomMin = 100 | 100
+CfgVehicles KazuarOptic OpticsInfo distanceZoomMax = 700 | 700
+CfgVehicles KazuarOptic OpticsInfo discreteDistance = [100][200][300][400][500][600][700]
+CfgVehicles KazuarOptic OpticsInfo discreteDistanceInitIndex = 0 | 0
+CfgVehicles KazuarOptic OpticsInfo PPMaskProperties = [0.5][0.5][0.4][0.1]
+CfgVehicles KazuarOptic OpticsInfo PPLensProperties = [-1.25][1][0][0]
+CfgVehicles KazuarOptic OpticsInfo PPBlurProperties = 0.75 | 0.75
+CfgVehicles KazuarOptic OpticsModelInfo {class}
+CfgVehicles KazuarOptic OpticsModelInfo hiddenSelections = [reddot]
+CfgVehicles KazuarOptic OpticsModelInfo hiddenSelectionsTextures = []
+CfgVehicles KazuarOptic OpticsModelInfo healthLevels = [][][][][]
+CfgVehicles KazuarOptic OpticsModelInfo opticSightTexture = dz\weapons\attachments\optics\data\1pn51_reticle_ca.paa | 0
+CfgVehicles KazuarOptic OpticsModelInfo opticSightMaterial = dz\weapons\attachments\optics\data\tritium_medium.rvmat | 0
+CfgVehicles KazuarOptic AnimationSources {class}
+CfgVehicles KazuarOptic AnimationSources hide {class}
+CfgVehicles KazuarOptic AnimationSources hide source = user | 0
+CfgVehicles KazuarOptic AnimationSources hide animPeriod = 0.01 | 0.01
+CfgVehicles KazuarOptic AnimationSources hide initPhase = 0 | 0
+CfgVehicles KazuarOptic AnimationSources hide_cover {class}
+CfgVehicles KazuarOptic AnimationSources hide_cover source = user | 0
+CfgVehicles KazuarOptic AnimationSources hide_cover animPeriod = 0.01 | 0.01
+CfgVehicles KazuarOptic AnimationSources hide_cover initPhase = 1 | 1
+CfgVehicles KazuarOptic AnimationSources hide_cover_pilot {class}
+CfgVehicles KazuarOptic AnimationSources hide_cover_pilot source = user | 0
+CfgVehicles KazuarOptic AnimationSources hide_cover_pilot animPeriod = 0.01 | 0.01
+CfgVehicles KazuarOptic AnimationSources hide_cover_pilot initPhase = 1 | 1
+CfgVehicles KazuarOptic EnergyManager {class}
+CfgVehicles KazuarOptic EnergyManager hasIcon = 1 | 1
+CfgVehicles KazuarOptic EnergyManager energyUsagePerSecond = 0.02 | 0.02
+CfgVehicles KazuarOptic EnergyManager plugType = 1 | 1
+CfgVehicles KazuarOptic EnergyManager attachmentAction = 1 | 1
+==== StarlightOptic : ItemOptics_Base
+CfgVehicles StarlightOptic scope = 2 | 2
+CfgVehicles StarlightOptic displayName = $STR_StarlightOptic0 | 0
+CfgVehicles StarlightOptic descriptionShort = $STR_StarlightOptic1 | 0
+CfgVehicles StarlightOptic model = \DZ\weapons\attachments\optics\optic_starlight.p3d | 0
+CfgVehicles StarlightOptic debug_ItemCategory = 3 | 3
+CfgVehicles StarlightOptic attachments = [BatteryD]
+CfgVehicles StarlightOptic animClass = Binoculars | 0
+CfgVehicles StarlightOptic rotationFlags = 17 | 17
+CfgVehicles StarlightOptic weight = 1800 | 1800
+CfgVehicles StarlightOptic itemSize = [4][3]
+CfgVehicles StarlightOptic inventorySlot = [WeaponOptics]
+CfgVehicles StarlightOptic simulation = itemoptics | 0
+CfgVehicles StarlightOptic recoilModifier = [1][1][1]
+CfgVehicles StarlightOptic swayModifier = [1][1][1]
+CfgVehicles StarlightOptic memoryPointCamera = eyeScope_temp | 0
+CfgVehicles StarlightOptic cameraDir = cameraDir | 0
+CfgVehicles StarlightOptic NVOptic = 1 | 1
+CfgVehicles StarlightOptic repairableWithKits = 
+CfgVehicles StarlightOptic repairCosts = 
+CfgVehicles StarlightOptic hiddenSelections = [camo][camo_cover]
+CfgVehicles StarlightOptic hiddenSelectionsTextures = [dz\weapons\attachments\optics\data\starlight_scope_co.paa][dz\weapons\attachments\optics\data\starlight_cover_co.paa]
+CfgVehicles StarlightOptic hiddenSelectionsMaterials = [dz\weapons\attachments\optics\data\optic_starlight.rvmat][dz\weapons\attachments\optics\data\optic_starlight_cover.rvmat]
+CfgVehicles StarlightOptic DamageSystem {class}
+CfgVehicles StarlightOptic DamageSystem GlobalHealth {class}
+CfgVehicles StarlightOptic DamageSystem GlobalHealth Health {class}
+CfgVehicles StarlightOptic DamageSystem GlobalHealth Health hitpoints = 30 | 30
+CfgVehicles StarlightOptic DamageSystem GlobalHealth Health healthLevels = [][][][][]
+CfgVehicles StarlightOptic OpticsInfo {class}
+CfgVehicles StarlightOptic OpticsInfo memoryPointCamera = eyeScope_temp | 0
+CfgVehicles StarlightOptic OpticsInfo cameraDir = cameraDir | 0
+CfgVehicles StarlightOptic OpticsInfo useModelOptics = 1 | 1
+CfgVehicles StarlightOptic OpticsInfo modelOptics = \DZ\weapons\attachments\optics\starlightscope_opticview.p3d | 0
+CfgVehicles StarlightOptic OpticsInfo preloadOpticType = Preload2DOptic_1PN51 | 0
+CfgVehicles StarlightOptic OpticsInfo opticsDisablePeripherialVision = 0.67 | 0.67
+CfgVehicles StarlightOptic OpticsInfo opticsFlare = 1 | 1
+CfgVehicles StarlightOptic OpticsInfo opticsPPEffects = [OpticsCHAbera3][OpticsBlur1]
+CfgVehicles StarlightOptic OpticsInfo opticsZoomMin = 0.3926/3.5 | 0
+CfgVehicles StarlightOptic OpticsInfo opticsZoomMax = 0.3926/3.5 | 0
+CfgVehicles StarlightOptic OpticsInfo opticsZoomInit = 0.3926/3.5 | 0
+CfgVehicles StarlightOptic OpticsInfo distanceZoomMin = 100 | 100
+CfgVehicles StarlightOptic OpticsInfo distanceZoomMax = 700 | 700
+CfgVehicles StarlightOptic OpticsInfo discreteDistance = [100][200][300][400][500][600][700]
+CfgVehicles StarlightOptic OpticsInfo discreteDistanceInitIndex = 0 | 0
+CfgVehicles StarlightOptic OpticsInfo PPMaskProperties = [0.5][0.5][0.5][0.06]
+CfgVehicles StarlightOptic OpticsInfo PPLensProperties = [-0.9][1][0][0]
+CfgVehicles StarlightOptic OpticsInfo PPBlurProperties = 0.75 | 0.75
+CfgVehicles StarlightOptic OpticsModelInfo {class}
+CfgVehicles StarlightOptic OpticsModelInfo hiddenSelections = [reddot]
+CfgVehicles StarlightOptic OpticsModelInfo hiddenSelectionsTextures = []
+CfgVehicles StarlightOptic OpticsModelInfo healthLevels = [][][][][]
+CfgVehicles StarlightOptic OpticsModelInfo opticSightTexture = dz\weapons\attachments\optics\data\starlight_scope_reticle_co.paa | 0
+CfgVehicles StarlightOptic OpticsModelInfo opticSightMaterial = dz\weapons\attachments\optics\data\tritium_medium.rvmat | 0
+CfgVehicles StarlightOptic AnimationSources {class}
+CfgVehicles StarlightOptic AnimationSources hide {class}
+CfgVehicles StarlightOptic AnimationSources hide source = user | 0
+CfgVehicles StarlightOptic AnimationSources hide animPeriod = 0.01 | 0.01
+CfgVehicles StarlightOptic AnimationSources hide initPhase = 0 | 0
+CfgVehicles StarlightOptic AnimationSources hide_cover {class}
+CfgVehicles StarlightOptic AnimationSources hide_cover source = user | 0
+CfgVehicles StarlightOptic AnimationSources hide_cover animPeriod = 0.01 | 0.01
+CfgVehicles StarlightOptic AnimationSources hide_cover initPhase = 1 | 1
+CfgVehicles StarlightOptic AnimationSources hide_cover_pilot {class}
+CfgVehicles StarlightOptic AnimationSources hide_cover_pilot source = user | 0
+CfgVehicles StarlightOptic AnimationSources hide_cover_pilot animPeriod = 0.01 | 0.01
+CfgVehicles StarlightOptic AnimationSources hide_cover_pilot initPhase = 1 | 1
+CfgVehicles StarlightOptic EnergyManager {class}
+CfgVehicles StarlightOptic EnergyManager hasIcon = 1 | 1
+CfgVehicles StarlightOptic EnergyManager energyUsagePerSecond = 0.02 | 0.02
+CfgVehicles StarlightOptic EnergyManager plugType = 1 | 1
+CfgVehicles StarlightOptic EnergyManager attachmentAction = 1 | 1
+==== PUScopeOptic : ItemOptics_Base
+CfgVehicles PUScopeOptic scope = 2 | 2
+CfgVehicles PUScopeOptic displayName = $STR_cfgVehicles_PUScopeOptic0 | 0
+CfgVehicles PUScopeOptic descriptionShort = $STR_cfgVehicles_PUScopeOptic1 | 0
+CfgVehicles PUScopeOptic model = \DZ\weapons\attachments\optics\optic_puscope.p3d | 0
+CfgVehicles PUScopeOptic debug_ItemCategory = 3 | 3
+CfgVehicles PUScopeOptic animClass = Binoculars | 0
+CfgVehicles PUScopeOptic rotationFlags = 16 | 16
+CfgVehicles PUScopeOptic reversed = 0 | 0
+CfgVehicles PUScopeOptic weight = 800 | 800
+CfgVehicles PUScopeOptic itemSize = [3][1]
+CfgVehicles PUScopeOptic inventorySlot = [weaponOpticsMosin]
+CfgVehicles PUScopeOptic simulation = itemoptics | 0
+CfgVehicles PUScopeOptic recoilModifier = [1][1][1]
+CfgVehicles PUScopeOptic swayModifier = [1][1][1]
+CfgVehicles PUScopeOptic hiddenSelections = [camo]
+CfgVehicles PUScopeOptic hiddenSelectionsTextures = [dz\weapons\attachments\data\puscope_co.paa]
+CfgVehicles PUScopeOptic hiddenSelectionsMaterials = [dz\weapons\attachments\data\puscope.rvmat]
+CfgVehicles PUScopeOptic memoryPointCamera = eyeScope | 0
+CfgVehicles PUScopeOptic cameraDir = cameraDir | 0
+CfgVehicles PUScopeOptic DamageSystem {class}
+CfgVehicles PUScopeOptic DamageSystem GlobalHealth {class}
+CfgVehicles PUScopeOptic DamageSystem GlobalHealth Health {class}
+CfgVehicles PUScopeOptic DamageSystem GlobalHealth Health hitpoints = 50 | 50
+CfgVehicles PUScopeOptic DamageSystem GlobalHealth Health healthLevels = [][][][][]
+CfgVehicles PUScopeOptic OpticsInfo {class}
+CfgVehicles PUScopeOptic OpticsInfo memoryPointCamera = eyeScope | 0
+CfgVehicles PUScopeOptic OpticsInfo cameraDir = cameraDir | 0
+CfgVehicles PUScopeOptic OpticsInfo modelOptics = - | 0
+CfgVehicles PUScopeOptic OpticsInfo opticsDisablePeripherialVision = 0.67 | 0.67
+CfgVehicles PUScopeOptic OpticsInfo opticsFlare = 1 | 1
+CfgVehicles PUScopeOptic OpticsInfo opticsPPEffects = [OpticsCHAbera3][OpticsBlur1]
+CfgVehicles PUScopeOptic OpticsInfo opticsZoomMin = 0.3926/3.5 | 0
+CfgVehicles PUScopeOptic OpticsInfo opticsZoomMax = 0.3926/3.5 | 0
+CfgVehicles PUScopeOptic OpticsInfo opticsZoomInit = 0.3926/3.5 | 0
+CfgVehicles PUScopeOptic OpticsInfo distanceZoomMin = 100 | 100
+CfgVehicles PUScopeOptic OpticsInfo distanceZoomMax = 1300 | 1300
+CfgVehicles PUScopeOptic OpticsInfo discreteDistance = [100][200][300][400][500][600][700][800][900][1000][1100][1200][1300]
+CfgVehicles PUScopeOptic OpticsInfo discreteDistanceInitIndex = 0 | 0
+CfgVehicles PUScopeOptic OpticsInfo PPMaskProperties = [0.5][0.5][0.35][0.05]
+CfgVehicles PUScopeOptic OpticsInfo PPLensProperties = [0.5][0.15][0][0]
+CfgVehicles PUScopeOptic OpticsInfo PPBlurProperties = 0.6 | 0.6
+slot CfgSlots Slot_weaponOpticsAK
+CfgSlots Slot_weaponOpticsAK name = weaponOpticsAK | 0
+CfgSlots Slot_weaponOpticsAK displayName = #STR_CfgWeaponOptics0 | 0
+CfgSlots Slot_weaponOpticsAK ghostIcon = set:dayz_inventory image:weaponoptics | 0
+DONE
