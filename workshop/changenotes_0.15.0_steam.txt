@@ -1,0 +1,48 @@
+[h1]0.15.0: Sights and suppressors[/h1]
+Four new attachments: a night scope for the StG 44, an infrared red dot sight for almost every weapon, and two suppressors.
+
+[h1]AF Vampir Night Scope[/h1]
+[list]
+[*]A 3x infrared night sight with its lamp and power box, for the [b]AF StG 44[/b] only.
+[*]At night it shows a night-vision picture through the scope. The lamp's filter glows dark red while it works.
+[*]It needs a 9 V battery.
+[/list]
+
+Class name: [b]AF_VampirOptic[/b]
+
+[h1]AF IR Red Dot Sight[/h1]
+[list]
+[*][b]Universal mount:[/b] it fits rails, bolt-action receiver tops, AK side rails and the AF StG 44. The mount changes to suit the weapon it is put on.
+[*][b]Infrared:[/b] by day a plain red dot. At night a green infrared picture shows through the sight, and only there. Other players do not see it.
+[*]It needs a 9 V battery.
+[/list]
+
+Class name: [b]AF_IRDotOptic[/b]
+
+[h1]AF Suppressors[/h1]
+[list]
+[*][b]AF Rifle Suppressor:[/b] fits M4 and AK pattern rifles and every rifle that takes the improvised suppressor, including the AF-7, PeaceKeeper, StG 44 and M41.
+[*][b]AF Pistol Suppressor:[/b] fits pistols and submachine guns, including the AF MP40 and P08.
+[*]Each one seats itself on the muzzle of the weapon it is put on.
+[*]They last three times as long as the standard suppressors.
+[*]Matte black, marked AF in orange.
+[/list]
+
+Class names: [b]AF_Suppressor_Rifle[/b] and [b]AF_Suppressor_Pistol[/b]
+
+[h1]Fixes[/h1]
+[list]
+[*]AF StG 44: the front sight no longer shows through a fitted scope.
+[/list]
+
+[h1]Server owners[/h1]
+[list]
+[*]Four new loot entries in [b]ServerFiles[/b]: [b]AF_VampirOptic[/b], [b]AF_IRDotOptic[/b], [b]AF_Suppressor_Rifle[/b] and [b]AF_Suppressor_Pistol[/b] in the types file. The two sights are also in the spawnable types file, so they spawn with a battery. Add them to your server to make the items spawn.
+[*]No other class name, loot or settings changes.
+[/list]
+
+[h1]Known issues[/h1]
+[list]
+[*]The new attachments have been tested in single-player test runs, not yet on a live server with several players.
+[*]The suppressors have been fitted to the vanilla and AF weapons. Weapons from other mods should work but are not tested.
+[/list]
