@@ -241,7 +241,7 @@ def tables():
     ex.SKINS = (("", 0.0),)
     ex.EXTRA_SETS = ()
     ex.BODY_BONE = None
-    ex.SELECTIONS = {}
+    ex.SELECTIONS = {"LampFilter": "glow"}        # the filter glows while the sight works (AF_VampirOptic.c)
     ex.HIDE_BARREL = ()
     ex.UV_PRIORITY = {"Tube": 1.2, "Lamp": 1.2, "PowerBox": 1.1, "TubeInside": 0.3}
     ex.MEMORY = {"Mem_EyeScope": "eyescope", "Mem_CameraDir": "cameradir"}

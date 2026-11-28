@@ -162,6 +162,14 @@ void main()
 	Attach(rifle, "AF_ZF4Optic");
 	AddShot("player_side", Vector(stand[0] + 0.2, stand[1] + 1.3, stand[2] - 1.7), Vector(stand[0], stand[1] + 1.0, stand[2]), 0.9);
 	AddShot("player_front", Vector(stand[0] + 1.7, stand[1] + 1.3, stand[2] - 0.3), Vector(stand[0], stand[1] + 1.0, stand[2]), 0.9);
+	// The lamp from the front and from behind, lit (this one has a battery), at noon and at night; the
+	// rifle next to it has no battery, so its lamp stays dark.
+	vector vp = alone.GetPosition();
+	AddShot("lamp_x1", Vector(vp[0] + 0.55, vp[1] + 0.22, vp[2] + 0.12), Vector(vp[0], vp[1] + 0.10, vp[2]), 0.8);
+	AddShot("lamp_x2", Vector(vp[0] - 0.55, vp[1] + 0.22, vp[2] + 0.12), Vector(vp[0], vp[1] + 0.10, vp[2]), 0.8);
+	AddLightShot("light_night_lamp_x1", "lamp_x1", 23.5, 0.0);
+	AddLightShot("light_night_lamp_x2", "lamp_x2", 23.5, 0.0);
+	AddLightShot("light_night_stg_vamp_a", "stg_vamp_a", 23.5, 0.0);
 	AddLightShot("light_overcast_vamp_close", "vamp_close", 12.0, 0.95);
 	AddLightShot("light_evening_stg_vamp_a", "stg_vamp_a", 18.75, 0.0);
 	Print("[AFTest] " + g_ShotName.Count().ToString() + " shots planned");

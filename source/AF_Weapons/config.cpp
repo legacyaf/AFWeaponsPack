@@ -837,9 +837,10 @@ class CfgVehicles
 		inventorySlot[] = {"weaponOpticsAFStG"};
 		memoryPointCamera = "eyeScope";
 		cameraDir = "cameraDir";
-		hiddenSelections[] = {"camo"};
-		hiddenSelectionsTextures[] = {"AF_Weapons\afstg44\data\afvampir_co.paa"};
-		hiddenSelectionsMaterials[] = {"AF_Weapons\afstg44\data\afvampir.rvmat"};
+		// glow (index 1): the lamp's filter glass. The script gives it a red glow while the sight works.
+		hiddenSelections[] = {"camo", "glow"};
+		hiddenSelectionsTextures[] = {"AF_Weapons\afstg44\data\afvampir_co.paa", "AF_Weapons\afstg44\data\afvampir_co.paa"};
+		hiddenSelectionsMaterials[] = {"AF_Weapons\afstg44\data\afvampir.rvmat", "AF_Weapons\afstg44\data\afvampir.rvmat"};
 		class DamageSystem
 		{
 			class GlobalHealth
