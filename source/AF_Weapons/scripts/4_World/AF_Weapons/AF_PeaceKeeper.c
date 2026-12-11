@@ -8,6 +8,8 @@
 //  - the live round counter: the display (hidden selection camo4) shows the rounds left, magazine plus
 //    chamber, "--" with no magazine. Each machine reads the weapon's synced magazine and chamber state
 //    (so other players' rifles show the right count too) and swaps the display's texture when it changes.
+//    It checks four times a second only while the rifle is in someone's hands (where shots and reloads
+//    happen); elsewhere it updates once when it is moved or a magazine goes on or off.
 
 class AF_PeaceKeeper : SCARH_Base
 {
@@ -16,13 +18,14 @@ class AF_PeaceKeeper : SCARH_Base
 	static const string AF_COUNTER_PATH = "AF_Weapons/afpk/data/afpk_count_";
 
 	protected int m_AFShown = -2;                         // the count on the display (-1: "--", -2: not set)
+	protected bool m_AFPolling;                           // the 250 ms check runs (rifle in someone's hands)
 
 	override void EEInit()
 	{
 		super.EEInit();
 
 		if (!GetGame().IsDedicatedServer())
-			GetGame().GetCallQueue(CALL_CATEGORY_GUI).CallLater(AF_UpdateCounter, 250, true);
+			GetGame().GetCallQueue(CALL_CATEGORY_GUI).CallLater(AF_RefreshCounter, 250, false);
 
 		if (GetGame().IsDedicatedServer())
 		{
@@ -33,8 +36,48 @@ class AF_PeaceKeeper : SCARH_Base
 
 	override void EEDelete(EntityAI parent)
 	{
-		GetGame().GetCallQueue(CALL_CATEGORY_GUI).Remove(AF_UpdateCounter);
+		if (GetGame())
+		{
+			GetGame().GetCallQueue(CALL_CATEGORY_GUI).Remove(AF_UpdateCounter);
+			GetGame().GetCallQueue(CALL_CATEGORY_GUI).Remove(AF_RefreshCounter);
+		}
+		m_AFPolling = false;
 		super.EEDelete(parent);
+	}
+
+	override void EEItemLocationChanged(notnull InventoryLocation oldLoc, notnull InventoryLocation newLoc)
+	{
+		super.EEItemLocationChanged(oldLoc, newLoc);
+		if (!GetGame().IsDedicatedServer())
+			AF_RefreshCounter();
+	}
+
+	override void EEItemAttached(EntityAI item, string slot_name)
+	{
+		super.EEItemAttached(item, slot_name);
+		if (!GetGame().IsDedicatedServer())
+			AF_UpdateCounter();
+	}
+
+	override void EEItemDetached(EntityAI item, string slot_name)
+	{
+		super.EEItemDetached(item, slot_name);
+		if (!GetGame().IsDedicatedServer())
+			AF_UpdateCounter();
+	}
+
+	//! Update the display now, and keep checking four times a second only while the rifle is in hands.
+	void AF_RefreshCounter()
+	{
+		AF_UpdateCounter();
+		InventoryLocation il = new InventoryLocation();
+		GetInventory().GetCurrentInventoryLocation(il);
+		bool inHands = il.GetType() == InventoryLocationType.HANDS;
+		if (inHands && !m_AFPolling)
+			GetGame().GetCallQueue(CALL_CATEGORY_GUI).CallLater(AF_UpdateCounter, 250, true);
+		else if (!inHands && m_AFPolling)
+			GetGame().GetCallQueue(CALL_CATEGORY_GUI).Remove(AF_UpdateCounter);
+		m_AFPolling = inHands;
 	}
 
 	//! A rifle spawned by the loot economy comes with the AF stock. Only then: a stock taken off stays off
@@ -64,7 +107,7 @@ class AF_PeaceKeeper : SCARH_Base
 		return Math.Clamp(n, 0, AF_COUNTER_MAX);
 	}
 
-	//! Four times a second on each player's machine: swap the display's texture when the count changes.
+	//! On each player's machine (see AF_RefreshCounter): swap the display's texture when the count changes.
 	void AF_UpdateCounter()
 	{
 		int n = AF_RoundsLeft();

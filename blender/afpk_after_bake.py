@@ -64,6 +64,8 @@ def main():
             sys.exit("ImageToPAA failed on " + name)
         n += 1
     print("   %d sheets converted" % n)
+    print("6. texture budget (tools/paa_shrink.py)")
+    subprocess.run([sys.executable, os.path.join(HERE, "..", "tools", "paa_shrink.py"), DATA], check=True)
 
 
 main()
