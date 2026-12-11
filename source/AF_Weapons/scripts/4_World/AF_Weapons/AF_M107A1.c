@@ -75,26 +75,47 @@ class AF_M107Scope : HuntingOptic
 	protected TextWidget m_AFZoom;
 	protected float m_AFNextMeasure;
 
-	override void EEInit()
+	protected bool m_AFHudRunning;
+
+	//! The view is drawn every frame only while this scope is looked through: the loop starts when the
+	//! player enters the optic and stops when they leave it. Scopes on the ground, in inventories or on
+	//! other players' rifles cost nothing.
+	override void OnOpticEnter()
 	{
-		super.EEInit();
-		if (!GetGame().IsDedicatedServer())
-			GetGame().GetCallQueue(CALL_CATEGORY_GUI).CallLater(AF_UpdateHud, 0, true);
+		super.OnOpticEnter();
+		if (GetGame().IsDedicatedServer() || m_AFHudRunning)
+			return;
+		m_AFHudRunning = true;
+		GetGame().GetCallQueue(CALL_CATEGORY_GUI).CallLater(AF_UpdateHud, 0, true);
+	}
+
+	override void OnOpticExit()
+	{
+		super.OnOpticExit();
+		AF_StopHud();
 	}
 
 	override void EEDelete(EntityAI parent)
 	{
-		GetGame().GetCallQueue(CALL_CATEGORY_GUI).Remove(AF_UpdateHud);
-		AF_HideHud();
+		AF_StopHud();
 		super.EEDelete(parent);
 	}
 
-	//! Every frame on a player's machine: show the view while this scope is looked through.
+	void AF_StopHud()
+	{
+		if (m_AFHudRunning && GetGame())
+			GetGame().GetCallQueue(CALL_CATEGORY_GUI).Remove(AF_UpdateHud);
+		m_AFHudRunning = false;
+		AF_HideHud();
+	}
+
+	//! Every frame while looked through (see OnOpticEnter). Stops itself if the optic was left without
+	//! OnOpticExit (death, the rifle taken from the hands).
 	void AF_UpdateHud()
 	{
 		if (!IsInOptics())
 		{
-			AF_HideHud();
+			AF_StopHud();
 			return;
 		}
 		if (!m_AFHud)

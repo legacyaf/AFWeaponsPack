@@ -58,6 +58,23 @@ Two things the MP40 added:
 
 Previews land in `docs/img/`. Convert the four PNGs in `blender/textures/` to `.paa` with ImageToPAA into `source/AF_Weapons/<weapon>/data/`.
 
+Then bring the new `.paa` files to the texture budget:
+
+    python tools/paa_shrink.py source/AF_Weapons/<weapon>
+
+### Texture budget
+
+Bake at 4096 (the bake is sharper for it), ship smaller. `tools/paa_shrink.py` drops the top mip levels of each `.paa`, which is exactly the picture the game would show at the smaller size, with no second compression pass.
+
+| Sheets | Shipped size |
+|---|---|
+| Weapon, magazine, optic and muzzle sheets (`_co`, `_nohq`, `_smdi`, gold) | 2048 |
+| Ambient shadow (`_as`): soft, the colour sheet carries the contact shadow too | 1024 |
+| Weapon cases (`afcase_*`): third-person items, seven sets, many on screen at once | 1024 |
+| PeaceKeeper counter (`afpk_count*`): 23 sheets swapped while firing; the digits still span ~280 px | 1024 |
+
+A held rifle spans well under 2048 screen pixels, so the game only used the 4096 level with the camera right against the gun. Applying the budget (December 2026) took the pack from about 500 MB of textures on disk (about 1.8 GB in video memory with every level loaded) to about 145 MB (about 410 MB).
+
 ### 6. Game files
 
 - `model.cfg`: the vanilla skeleton, same bone order and parents; sections `camo`, `hide_barrel`.

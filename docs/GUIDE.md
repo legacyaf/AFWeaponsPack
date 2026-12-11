@@ -113,6 +113,7 @@ Make these maps, all the same size (2048×2048 is fine for a first gun):
 
 1. **Export:** save each map as PNG or TGA.
 2. **Convert:** convert them to `.paa` with **DayZ Tools > ImageToPAA**. Keep the suffixes (`_co`, `_nohq`, ...), because DayZ uses them to pick the compression.
+   Then run `python tools/paa_shrink.py source/AF_Weapons` to bring them to the shipped sizes (`docs/PIPELINE.md`, Texture budget).
 3. **Place:** put them in `P:\AF_Weapons\af7_vanguard\data\`.
 4. **Material values:** compare `af7_body.rvmat` with a vanilla M4 rvmat in `P:\DZ\weapons\firearms\m4\data\` and copy over any values that differ.
 

@@ -1,15 +1,17 @@
 // Second texture set (stock, handguard and sling): same settings as afm41_body_gold.rvmat, own textures.
 // AF M41 gold floral skin.
-// The lighting values, fresnel and orange environment map are the ones from the old
-// AF R700 chassis material (Chassis.rvmat), which is what gives the ornament its gold shine.
+// Lighting values are the PeaceKeeper's gold (afpk/data/afpk_gold.rvmat, tuned in game by the owner
+// 2026-11-27): warm ambient, full diffuse, a gold-tinted specular and the vanilla sky reflection.
+// They replace the old R700 chassis values (ambient 0.15, diffuse 0.5, white specular at power 350,
+// orange environment map), whose pin-point shine vanished at a distance and left the gold flat yellow.
 // Normal and ambient-shadow maps are shared with the standard AF M41 material.
 
-ambient[] = {0.15, 0.15, 0.15, 1};
-diffuse[] = {0.5, 0.5, 0.5, 1};
+ambient[] = {1.0, 0.74, 0.42, 1};
+diffuse[] = {1, 1, 1, 1};
 forcedDiffuse[] = {0, 0, 0, 0};
-emmisive[] = {0, 0, 0, 1};
-specular[] = {1, 1, 1, 1};
-specularPower = 350;
+emmisive[] = {0.03, 0.017, 0.003, 1};
+specular[] = {1.0, 0.62, 0.18, 1};
+specularPower = 260;
 PixelShaderID = "Super";
 VertexShaderID = "Super";
 
@@ -45,12 +47,12 @@ class Stage5
 };
 class Stage6
 {
-	texture = "#(ai,32,128,1)fresnel(1.2887,2.4191)";
+	texture = "#(ai,32,128,1)fresnel(1.0,2.8)";
 	uvSource = "none";
 };
 class Stage7
 {
-	texture = "AF_Weapons\afm41_pathfinder\data\env_orange_co.paa";
+	texture = "dz\data\data\env_land_co.paa";
 	uvSource = "tex";
 	class uvTransform { aside[] = {1,0,0}; up[] = {0,1,0}; dir[] = {0,0,0}; pos[] = {0,0,0}; };
 };

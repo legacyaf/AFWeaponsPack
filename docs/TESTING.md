@@ -97,3 +97,12 @@ Result on 2026-11-19 (pack 0.10.0), extra frame time for 1,600 weapons at 15 m o
 Bare, the AF weapons cost what the vanilla ones do, although they have up to twice the triangles; the cost is per object, not per triangle. An attached magazine adds about 3.6 ms on the AF-7 and the MP40, in line with the M4A1's 2.8 ms per attachment; the UMP-45's 1.1 ms is the odd one out and was not explained. Marking LODs 1-4 `lodnoshadow` (as vanilla models do) changed nothing and was not kept.
 
 The white dot in the middle of the pull-back pictures is the crosshair. It was once mistaken for a fault on the M41, which lay under it.
+## After the texture budget and idle-script change (December 2026)
+
+Checks for the change that shrank the textures (`docs/PIPELINE.md`, Texture budget), moved the gold floral finishes to the PeaceKeeper gold's lighting and stopped idle script work:
+
+1. **Textures:** each weapon held, aimed and in the inventory preview, beside its vanilla base. Look for blur on the AF logo, the "legacy was here" lettering and the gold floral pattern.
+2. **Gold finishes** (AF-7, M41, MP40, P08, StG 44): in sun, shade and at 20-50 m. The gold should keep its shine at a distance; check that the black parts of the gold skins have not turned brown or grey. To go back, the old values are in each gold `.rvmat`'s header comment.
+3. **M107 scope:** aim in and out several times, at 6x and 12x: the reticle, zoom and range readout appear on entering and disappear on leaving, including after dropping the rifle while aimed.
+4. **PeaceKeeper counter:** fire, reload, unload, swap magazines from the inventory with the rifle on the back, then take it in hand: the count is right each time, on your rifle and on another player's (`test/mp`).
+5. **AFPerfTest:** run it again and add the M107, PeaceKeeper, StG 44 and the cases to the table above.

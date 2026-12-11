@@ -38,7 +38,7 @@ The goal set on 2026-11-19: a pack good enough to stand next to A-6, with settin
 ## Polish backlog
 
 - Iron-sight views of the MP40 and M41 (the rear of the gun fills too much of the view).
-- Gold finish reads as flat yellow at a distance.
+- Gold finish reads as flat yellow at a distance. The gold floral materials now use the PeaceKeeper gold's lighting (tuned in game 2026-11-27); to be judged in game, black parts of the gold skins included.
 - The MP40 borrows the MP5-K sounds.
 - P08: firing, the open action and the first-person view have not been checked.
 
@@ -48,4 +48,4 @@ The goal set on 2026-11-19: a pack good enough to stand next to A-6, with settin
 
 ## Size
 
-The pack is about 150 MB with four weapons. Small guns (pistols, magazines) use one texture set or 2048 px to keep later releases from growing at the same rate.
+Textures follow the budget in `docs/PIPELINE.md` (2048 for weapon sheets, 1024 for ambient shadow, cases and the PeaceKeeper counter), applied with `tools/paa_shrink.py`. With every weapon to date that is about 145 MB of textures.
