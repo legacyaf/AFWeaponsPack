@@ -56,7 +56,7 @@ if (-not (Test-Path (Join-Path $mission 'db\globals.xml'))) {
 Get-ChildItem $mission -Directory -Filter 'storage_*' | Remove-Item -Recurse -Force -Confirm:$false
 Remove-Item (Join-Path $prof 'AF_WeaponsPack_License.txt') -ErrorAction SilentlyContinue   # the helper writes it per -Cache
 
-# 4) Run until the helper says DONE (or 5 minutes), then stop that server only.
+# 4) Run until the helper says DONE (or 10 minutes: loading takes ~4 on a laptop, then the report waits 160 s), then stop that server only.
 $start = Get-Date
 $mods = """-mod=$modDir;$helper"""
 $server = Start-Process $exe -WorkingDirectory $dayz -PassThru -ArgumentList @(
@@ -73,7 +73,7 @@ function Read-Log {
     return $text
 }
 
-$text = ''; $deadline = $start.AddSeconds(300)
+$text = ''; $deadline = $start.AddSeconds(600)
 while ((Get-Date) -lt $deadline) {
     Start-Sleep -Seconds 5
     $text = Read-Log

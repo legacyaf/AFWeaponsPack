@@ -137,7 +137,12 @@ class AFLT
 					Check("vanilla weapon never locked: " + name, !w.AF_IsLocked());
 			}
 		}
-		Check("saved licence file present", FileExist(AFLicense.CACHE_FILE));
+		string mode;
+		GetGame().CommandlineGetParam("afltcache", mode);
+		if (mode == "good" || mode == "bad")
+			Check("saved licence file kept after one denial", FileExist(AFLicense.CACHE_FILE));
+		else
+			Check("no saved licence file (nothing was licensed)", !FileExist(AFLicense.CACHE_FILE));
 		Log("fails " + s_Fails.ToString());
 		Log("DONE");
 	}
