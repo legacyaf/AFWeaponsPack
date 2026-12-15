@@ -5,7 +5,8 @@
 //
 // The rule: a licence problem never deletes anything. Players' weapons, their attachments and their
 // magazines always stay where they are. An unlicensed server's AF weapons are locked instead: they
-// cannot fire (WeaponManager.CanFire below) until the licence is confirmed, when they unlock again.
+// cannot fire (WeaponManager.CanFire below) until the licence is confirmed, when they unlock again
+// (a denied server is asked again every 30 minutes).
 //
 //   licensed         the licence server said so (now, or in a signed answer less than 7 days old)
 //   denied           the licence server said this server is not on the whitelist: locked
@@ -69,6 +70,7 @@ class AFLicense
 	static const int TICK_MS = 5000;
 	static const int REQUEST_DEADLINE_MS = 60000;     // a request with no callback after this long counts as a timeout
 	static const int RENEW_MS = 86400000;             // licensed: ask again after 24 hours to renew the saved answer
+	static const int DENIED_RECHECK_MS = 1800000;     // denied: ask again every 30 minutes, so a server added to the whitelist unlocks
 	static const int SIG_LINE = 64;                   // the saved signature is written in lines this long
 	static const int MAX_CACHE_MINUTES = 11520;       // a cached answer claiming more than 8 days ahead is refused
 
@@ -77,6 +79,7 @@ class AFLicense
 	protected static bool s_Settled;                  // the licence server gave a real answer
 	protected static bool s_Waiting;                  // a request is out
 	protected static int s_RequestTime;
+	protected static int s_Denials;                   // DENIED answers in a row
 	protected static int s_StartTime;
 	protected static int s_NextTry;
 	protected static int s_RetryMs = RETRY_FIRST_MS;
@@ -158,14 +161,6 @@ class AFLicense
 			else if (s_State == OK && s_CacheExpiry > 0 && NowMinutes() > s_CacheExpiry)
 				SetState(UNVERIFIED, "the saved licence has run out and the licence server still does not answer. Allied Forces weapons cannot fire until it answers; nothing is deleted");
 		}
-		else if (s_State != OK)
-		{
-			// Denied: settled for this run. Stop ticking.
-			if (s_Ticker)
-				GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).Remove(s_Ticker.Tick);
-			return;
-		}
-
 		if (!s_Waiting && now >= s_NextTry)
 			Request();
 	}
@@ -199,7 +194,11 @@ class AFLicense
 		if (answer.IndexOf("AF_DENIED") == 0)
 		{
 			s_Settled = true;
-			DeleteCache();
+			s_Denials++;
+			s_RetryMs = RETRY_FIRST_MS;
+			s_NextTry = GetGame().GetTime() + DENIED_RECHECK_MS;
+			if (s_Denials >= 2)
+				DeleteCache();          // two in a row: the saved licence is no longer any good
 			SetState(DENIED, "this server is not on the Allied Forces whitelist. Allied Forces weapons cannot fire on this server; nothing is deleted");
 			return;
 		}
@@ -208,8 +207,9 @@ class AFLicense
 		{
 			// A live answer is trusted as it is (it came over HTTPS from the licence server). A signed one is
 			// also saved for the next restarts; its signature is checked when it is read back (LoadCache).
-			bool first = !s_Settled;
+			bool first = !s_Settled || s_State != OK;
 			s_Settled = true;
+			s_Denials = 0;
 			s_CacheExpiry = 0;               // a live answer: no expiry while the server runs
 			s_RetryMs = RETRY_FIRST_MS;
 			s_NextTry = GetGame().GetTime() + RENEW_MS;
@@ -308,7 +308,7 @@ class AFLicense
 		string message;
 		string sig;
 		int n = 0;
-		while (FGets(f, line) >= 0 && n < 20)
+		while (n < 20 && sig.Length() < AFLicenseCrypto.KBYTES * 2 && FGets(f, line) >= 0)
 		{
 			line = line.Trim();
 			if (n == 0)

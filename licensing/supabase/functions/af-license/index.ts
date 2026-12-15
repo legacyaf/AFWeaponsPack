@@ -31,11 +31,20 @@ const text = (body: string, status = 200) =>
     headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" },
   });
 
-let signingKey: CryptoKey | null | undefined;
+let signingKey: Promise<CryptoKey | null> | undefined;
 
-async function getSigningKey(): Promise<CryptoKey | null> {
-  if (signingKey !== undefined) return signingKey;
-  signingKey = null;
+// Loaded once per instance; every request waits for the same load. A failed load is tried again next time.
+function getSigningKey(): Promise<CryptoKey | null> {
+  if (!signingKey) {
+    signingKey = loadSigningKey().then((key) => {
+      if (!key) signingKey = undefined;
+      return key;
+    });
+  }
+  return signingKey;
+}
+
+async function loadSigningKey(): Promise<CryptoKey | null> {
   const pem = Deno.env.get("AF_LICENSE_SIGNING_KEY") ?? "";
   if (!pem.includes("BEGIN PRIVATE KEY")) {
     console.error("AF_LICENSE_SIGNING_KEY missing or not PKCS#8 PEM; answering unsigned AF_OK");
@@ -44,7 +53,7 @@ async function getSigningKey(): Promise<CryptoKey | null> {
   try {
     const b64 = pem.replace(/-----[^-]+-----/g, "").replace(/\s+/g, "");
     const der = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
-    signingKey = await crypto.subtle.importKey(
+    return await crypto.subtle.importKey(
       "pkcs8",
       der,
       { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" },
@@ -53,8 +62,8 @@ async function getSigningKey(): Promise<CryptoKey | null> {
     );
   } catch (e) {
     console.error("AF_LICENSE_SIGNING_KEY could not be loaded; answering unsigned AF_OK", e);
+    return null;
   }
-  return signingKey;
 }
 
 // A licensed server always gets AF_OK: if signing fails for any reason the answer is plain "AF_OK"
@@ -108,8 +117,12 @@ Deno.serve(async (req) => {
     }
     const allowed = (data?.length ?? 0) > 0;
     // Keep a trail of who asked, so unlicensed servers show up in the database.
-    const log = await supabase.from("af_license_checks").insert({ ip, port, allowed });
-    if (log.error) console.error("check log failed", log.error.message);
+    try {
+      const log = await supabase.from("af_license_checks").insert({ ip, port, allowed });
+      if (log.error) console.error("check log failed", log.error.message);
+    } catch (e) {
+      console.error("check log failed", e);
+    }
     return text(allowed ? await okAnswer(port) : "AF_DENIED");
   } catch (e) {
     console.error("af-license error", e);
