@@ -1,7 +1,7 @@
 // Script classes for the AF M107A1 and its built-in scope.
 //
 // AF_M107A1 behaves like the vanilla SVD (script class SVD_Base: its recoil, ironsight rules and
-// handling), plus the server licence check from AFLicense.c, plus its scope: fitted when the rifle is
+// handling), plus the server licence check (AFLicense.c, for every AF weapon), plus its scope: fitted when the rifle is
 // made and never released.
 //
 // AF_M107Scope draws its own view while it is being looked through: the reticle (AF_Weapons/afm107/
@@ -16,12 +16,6 @@ class AF_M107A1 : SVD_Base
 
 		if (GetGame().IsServer())
 			GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(AF_FitScope, 200, false);
-
-		if (GetGame().IsDedicatedServer())
-		{
-			AFLicense.Start();
-			GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(AF_CheckLicense, 5000, false);
-		}
 	}
 
 	//! The scope is part of the rifle: put it on if it is missing (new rifle, or one from an old save).
@@ -36,22 +30,6 @@ class AF_M107A1 : SVD_Base
 		if (attachment && attachment.IsInherited(AF_M107Scope))
 			return false;
 		return super.CanReleaseAttachment(attachment);
-	}
-
-	//! Runs every 5 seconds until the licence is known. Deletes the weapon on an unlicensed server.
-	void AF_CheckLicense()
-	{
-		if (AFLicense.IsOK())
-			return;
-
-		if (AFLicense.IsDenied())
-		{
-			GetGame().ObjectDelete(this);
-			return;
-		}
-
-		AFLicense.Poll();
-		GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(AF_CheckLicense, 5000, false);
 	}
 
 	//! Debug menu "Spawn Ground Special": with its magazine (the scope fits itself).

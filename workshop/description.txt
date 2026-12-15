@@ -138,7 +138,7 @@ Server owners tune the pack in one file, [b]AF_WeaponsPack.json[/b], which the s
 Every setting is explained in [b]ServerFiles\SETTINGS.md[/b] inside the mod. Class name of the kit: [b]AF_WeaponRepairKit[/b]
 
 [h1]Licensed servers only[/h1]
-This mod only works on servers that hold a licence. When a server starts, the mod checks its IP and game port against our whitelist; on any other server the weapons are removed.
+This mod only works on servers that hold a licence. When a server starts, the mod checks its IP and game port against our whitelist; on any other server the AF weapons are locked and cannot fire. Nothing is ever deleted: if the licence server cannot be reached, a licensed server keeps working for up to 7 days on its last confirmed licence.
 
 [list]
 [*][b]Players:[/b] subscribe and join an Allied Forces server or another licensed server. Nothing else to set up.

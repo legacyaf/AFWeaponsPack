@@ -2,7 +2,7 @@
 //
 // AF_PeaceKeeper behaves like the vanilla SCAR-H (script class SCARH_Base: its handling, folding-sight
 // rules and recoil), plus:
-//  - the server licence check from AFLicense.c;
+//  - the server licence check (AFLicense.c, for every AF weapon);
 //  - its AF stock, fitted when the loot economy spawns the rifle (it can be taken off, and vanilla SCAR
 //    stocks fit);
 //  - the live round counter: the display (hidden selection camo4) shows the rounds left, magazine plus
@@ -23,12 +23,6 @@ class AF_PeaceKeeper : SCARH_Base
 
 		if (!GetGame().IsDedicatedServer())
 			GetGame().GetCallQueue(CALL_CATEGORY_GUI).CallLater(AF_UpdateCounter, 250, true);
-
-		if (GetGame().IsDedicatedServer())
-		{
-			AFLicense.Start();
-			GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(AF_CheckLicense, 5000, false);
-		}
 	}
 
 	override void EEDelete(EntityAI parent)
@@ -77,22 +71,6 @@ class AF_PeaceKeeper : SCARH_Base
 		else
 			tex = AF_COUNTER_PATH + n.ToString() + "_co.paa";
 		SetObjectTexture(AF_COUNTER_SELECTION, tex);
-	}
-
-	//! Runs every 5 seconds until the licence is known. Deletes the weapon on an unlicensed server.
-	void AF_CheckLicense()
-	{
-		if (AFLicense.IsOK())
-			return;
-
-		if (AFLicense.IsDenied())
-		{
-			GetGame().ObjectDelete(this);
-			return;
-		}
-
-		AFLicense.Poll();
-		GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(AF_CheckLicense, 5000, false);
 	}
 
 	//! Debug menu "Spawn Ground Special": with its AF stock and a full magazine.

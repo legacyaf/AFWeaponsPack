@@ -1,34 +1,8 @@
 // Script classes for the AF StG 44. It behaves exactly like the vanilla AKM (script class
-// AKM), plus the server licence check from AFLicense.c.
+// AKM), plus the server licence check (AFLicense.c, for every AF weapon).
 
 class AF_StG44 : AKM
 {
-	override void EEInit()
-	{
-		super.EEInit();
-
-		if (GetGame().IsDedicatedServer())
-		{
-			AFLicense.Start();
-			GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(AF_CheckLicense, 5000, false);
-		}
-	}
-
-	//! Runs every 5 seconds until the licence is known. Deletes the weapon on an unlicensed server.
-	void AF_CheckLicense()
-	{
-		if (AFLicense.IsOK())
-			return;
-
-		if (AFLicense.IsDenied())
-		{
-			GetGame().ObjectDelete(this);
-			return;
-		}
-
-		AFLicense.Poll();
-		GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(AF_CheckLicense, 5000, false);
-	}
 
 	//! The front sight (simpleHiddenSelections index 1, "hide_sight") sat in the middle of the scope view, so it
 	//! is hidden while the scope is on and shown again when it comes off.
