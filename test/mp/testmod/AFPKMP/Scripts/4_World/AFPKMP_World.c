@@ -7,8 +7,9 @@ modded class AF_PeaceKeeper
 		return m_AFShown;
 	}
 
-	//! This PC is not a licensed server: keep the rifle so its mechanics can be tested.
-	override void AF_CheckLicense()
+	//! This PC is not a licensed server: keep the rifle unlocked so its mechanics can be tested.
+	override void AF_SetLocked(bool locked)
 	{
+		super.AF_SetLocked(false);
 	}
 }

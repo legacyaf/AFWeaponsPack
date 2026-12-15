@@ -6,7 +6,7 @@ Run this on the test server after every published build. It takes about ten minu
 
 1. Publish the build and update the mod on the server and your client.
 2. Restart the server. The licence check only runs at start.
-3. Check the server log for `[AF_Weapons] Server licence OK.` If it says `NOT LICENSED`, stop: the weapons will delete themselves. See the Mod Shop staff panel for the address the server actually called from.
+3. Check the server log for `[AF_Weapons] server licence OK.` If it says `NOT LICENSED`, stop: the AF weapons are locked (they cannot fire; nothing is deleted). See the Mod Shop staff panel for the address the server actually called from.
 
 ## How to capture
 
