@@ -16,7 +16,12 @@
 // licence server cannot be reached. Editing that file breaks the signature.
 //
 // Errors and timeouts are never a "no": the check keeps asking, waiting longer each time (30 s up to
-// 10 minutes). Single-player / offline missions are not checked.
+// 10 minutes). Once licensed, it asks again every 24 hours to renew the saved answer.
+// Single-player / offline missions are not checked.
+//
+// Known limits (a script-side check can always be bypassed by another server mod, so these are not
+// worth more code): the saved answer is tied to the port, not the IP, so it could be copied to another
+// server on the same port while the licence server is blocked; and it trusts the server's clock.
 //
 // The website side lives in licensing/supabase (function af-license, table af_server_whitelist).
 
@@ -62,12 +67,16 @@ class AFLicense
 	static const int RETRY_FIRST_MS = 30000;          // first wait after a failed request; doubles each time
 	static const int RETRY_MAX_MS = 600000;           // longest wait between requests
 	static const int TICK_MS = 5000;
+	static const int REQUEST_DEADLINE_MS = 60000;     // a request with no callback after this long counts as a timeout
+	static const int RENEW_MS = 86400000;             // licensed: ask again after 24 hours to renew the saved answer
+	static const int SIG_LINE = 64;                   // the saved signature is written in lines this long
 	static const int MAX_CACHE_MINUTES = 11520;       // a cached answer claiming more than 8 days ahead is refused
 
 	protected static int s_State;
 	protected static bool s_Started;
-	protected static bool s_Settled;                  // the licence server gave a real answer: no more requests
+	protected static bool s_Settled;                  // the licence server gave a real answer
 	protected static bool s_Waiting;                  // a request is out
+	protected static int s_RequestTime;
 	protected static int s_StartTime;
 	protected static int s_NextTry;
 	protected static int s_RetryMs = RETRY_FIRST_MS;
@@ -106,8 +115,7 @@ class AFLicense
 	{
 		if (!weapon)
 			return;
-		if (s_Weapons.Find(weapon) < 0)
-			s_Weapons.Insert(weapon);
+		s_Weapons.Insert(weapon);           // EEInit runs once per weapon
 		Start();
 		weapon.AF_SetLocked(IsLocked());
 	}
@@ -136,21 +144,27 @@ class AFLicense
 		GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(s_Ticker.Tick, TICK_MS, true);
 	}
 
-	//! Every 5 seconds until the licence server has answered.
+	//! Every 5 seconds: lock when there is no answer, retry, and renew once a day.
 	static void Tick()
 	{
-		if (s_Settled)
+		int now = GetGame().GetTime();
+		if (s_Waiting && now - s_RequestTime > REQUEST_DEADLINE_MS)
+			OnFailed("no callback");
+
+		if (!s_Settled)
 		{
+			if (s_State == PENDING && now - s_StartTime > UNVERIFIED_AFTER_MS)
+				SetState(UNVERIFIED, "no answer from the licence server and no saved licence. Allied Forces weapons cannot fire until it answers; nothing is deleted");
+			else if (s_State == OK && s_CacheExpiry > 0 && NowMinutes() > s_CacheExpiry)
+				SetState(UNVERIFIED, "the saved licence has run out and the licence server still does not answer. Allied Forces weapons cannot fire until it answers; nothing is deleted");
+		}
+		else if (s_State != OK)
+		{
+			// Denied: settled for this run. Stop ticking.
 			if (s_Ticker)
 				GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).Remove(s_Ticker.Tick);
 			return;
 		}
-
-		int now = GetGame().GetTime();
-		if (s_State == PENDING && now - s_StartTime > UNVERIFIED_AFTER_MS)
-			SetState(UNVERIFIED, "no answer from the licence server and no saved licence. Allied Forces weapons cannot fire until it answers; nothing is deleted");
-		else if (s_State == OK && s_CacheExpiry > 0 && NowMinutes() > s_CacheExpiry)
-			SetState(UNVERIFIED, "the saved licence has run out and the licence server still does not answer. Allied Forces weapons cannot fire until it answers; nothing is deleted");
 
 		if (!s_Waiting && now >= s_NextTry)
 			Request();
@@ -158,6 +172,8 @@ class AFLicense
 
 	protected static void Request()
 	{
+		s_Waiting = true;
+		s_RequestTime = GetGame().GetTime();
 		RestApi api = GetRestApi();
 		if (!api)
 			api = CreateRestApi();
@@ -169,16 +185,15 @@ class AFLicense
 		if (!s_Callback)
 			s_Callback = new AFLicenseCallback();
 
-		s_Waiting = true;
 		RestContext ctx = api.GetRestContext(URL);
 		ctx.GET(s_Callback, "af-license?port=" + s_Port + "&v=2");
 	}
 
 	static void OnAnswer(string data)
 	{
+		if (!s_Waiting)
+			return;                      // a late answer to a request already counted as failed
 		s_Waiting = false;
-		if (s_Settled)
-			return;
 		string answer = data.Trim();
 
 		if (answer.IndexOf("AF_DENIED") == 0)
@@ -189,26 +204,19 @@ class AFLicense
 			return;
 		}
 
-		if (answer == "AF_OK")
+		if (answer == "AF_OK" || answer.IndexOf("AF_OK;") == 0)
 		{
-			// A licence server that does not sign yet: trust the live answer as before, keep nothing.
-			s_Settled = true;
-			SetState(OK, "server licence OK");
-			return;
-		}
-
-		if (answer.IndexOf("AF_OK;") == 0)
-		{
-			// A live answer is trusted as it is (it came over HTTPS from the licence server). The signature
-			// only decides whether it may be kept for the next restarts.
+			// A live answer is trusted as it is (it came over HTTPS from the licence server). A signed one is
+			// also saved for the next restarts; its signature is checked when it is read back (LoadCache).
+			bool first = !s_Settled;
 			s_Settled = true;
 			s_CacheExpiry = 0;               // a live answer: no expiry while the server runs
-			int expiry;
-			if (CheckSigned(answer, expiry))
+			s_RetryMs = RETRY_FIRST_MS;
+			s_NextTry = GetGame().GetTime() + RENEW_MS;
+			if (answer != "AF_OK")
 				SaveCache(answer);
-			else
-				Print("[AF_Weapons] The licence answer's signature did not check out, so it is not saved for the next restart. Is the mod up to date?");
-			SetState(OK, "server licence OK");
+			if (first)
+				SetState(OK, "server licence OK");
 			return;
 		}
 
@@ -221,11 +229,18 @@ class AFLicense
 
 	static void OnFailed(string why)
 	{
+		if (!s_Waiting)
+			return;                      // a late error for a request already counted as failed
 		s_Waiting = false;
-		if (s_Settled)
-			return;
 		s_NextTry = GetGame().GetTime() + s_RetryMs;
-		Print("[AF_Weapons] Licence check failed (" + why + "), asking again in " + (s_RetryMs / 1000).ToString() + " s.");
+		if (s_Settled)
+		{
+			Print("[AF_Weapons] Licence renewal failed (" + why + "); the licence stays as it is, asking again in " + (s_RetryMs / 1000).ToString() + " s.");
+		}
+		else
+		{
+			Print("[AF_Weapons] Licence check failed (" + why + "), asking again in " + (s_RetryMs / 1000).ToString() + " s.");
+		}
 		s_RetryMs = s_RetryMs * 2;
 		if (s_RetryMs > RETRY_MAX_MS)
 			s_RetryMs = RETRY_MAX_MS;
@@ -254,20 +269,34 @@ class AFLicense
 
 	// ------------------------------------------------------------------ the signed answer
 
-	//! "AF_OK;af_weapons_pack;<port>;<expiry minutes>;<signature hex>": signed by the licence key, for this product and this port.
-	protected static bool CheckSigned(string answer, out int expiry)
+	//! "AF_OK;af_weapons_pack;<port>;<expiry minutes>;<signature hex>" for this product and port, not run out:
+	//! the cheap checks first, the signature (about a second of script work) last.
+	protected static bool CheckSaved(string answer, out int expiry)
 	{
 		TStringArray parts = new TStringArray;
 		answer.Split(";", parts);
 		if (parts.Count() != 5 || parts[0] != "AF_OK" || parts[1] != PRODUCT || parts[2].ToInt() != s_Port.ToInt())
+		{
+			Print("[AF_Weapons] The saved licence in " + CACHE_FILE + " is not for this product and port; it is ignored.");
 			return false;
+		}
 		expiry = parts[3].ToInt();
-		if (expiry <= 0)
+		int now = NowMinutes();
+		if (expiry < now || expiry > now + MAX_CACHE_MINUTES)
+		{
+			Print("[AF_Weapons] The saved licence in " + CACHE_FILE + " has run out; asking the licence server.");
 			return false;
+		}
 		string message = parts[0] + ";" + parts[1] + ";" + parts[2] + ";" + parts[3];
-		return AFLicenseCrypto.Verify(message, parts[4]);
+		if (!AFLicenseCrypto.Verify(message, parts[4]))
+		{
+			Print("[AF_Weapons] The saved licence in " + CACHE_FILE + " has a bad signature; it is ignored.");
+			return false;
+		}
+		return true;
 	}
 
+	//! The saved answer: the signed text on the first line, the signature on the lines after it (short lines, so FGets reads them whole).
 	protected static void LoadCache()
 	{
 		if (!FileExist(CACHE_FILE))
@@ -276,35 +305,48 @@ class AFLicense
 		if (!f)
 			return;
 		string line;
-		FGets(f, line);
+		string message;
+		string sig;
+		int n = 0;
+		while (FGets(f, line) >= 0 && n < 20)
+		{
+			line = line.Trim();
+			if (n == 0)
+				message = line;
+			else
+				sig += line;
+			n++;
+		}
 		CloseFile(f);
-		line = line.Trim();
 
 		int expiry;
-		if (!CheckSigned(line, expiry))
-		{
-			Print("[AF_Weapons] The saved licence in " + CACHE_FILE + " is not valid for this server and port; it is ignored.");
+		if (!CheckSaved(message + ";" + sig, expiry))
 			return;
-		}
-		int now = NowMinutes();
-		if (expiry < now || expiry > now + MAX_CACHE_MINUTES)
-		{
-			Print("[AF_Weapons] The saved licence in " + CACHE_FILE + " has run out; asking the licence server.");
-			return;
-		}
 		s_CacheExpiry = expiry;
-		SetState(OK, "server licence OK from the saved licence (good for " + ((expiry - now) / 60).ToString() + " more hours); checking with the licence server");
+		SetState(OK, "server licence OK from the saved licence (good for " + ((expiry - NowMinutes()) / 60).ToString() + " more hours); checking with the licence server");
 	}
 
 	protected static void SaveCache(string answer)
 	{
+		int cut = answer.LastIndexOf(";");
+		if (cut <= 0)
+			return;
+		string message = answer.Substring(0, cut);
+		string sig = answer.Substring(cut + 1, answer.Length() - cut - 1);
 		FileHandle f = OpenFile(CACHE_FILE, FileMode.WRITE);
 		if (!f)
 		{
 			Print("[AF_Weapons] Could not write " + CACHE_FILE + "; the licence will not be remembered across restarts.");
 			return;
 		}
-		FPrint(f, answer);
+		FPrintln(f, message);
+		for (int i = 0; i < sig.Length(); i += SIG_LINE)
+		{
+			int len = sig.Length() - i;
+			if (len > SIG_LINE)
+				len = SIG_LINE;
+			FPrintln(f, sig.Substring(i, len));
+		}
 		CloseFile(f);
 	}
 
@@ -379,6 +421,14 @@ modded class Weapon_Base
 	{
 		return m_AFLocked;
 	}
+
+	//! Also covers fire paths that ask the weapon, not the weapon manager (the suicide emote, AI).
+	override bool CanFire()
+	{
+		if (m_AFLocked)
+			return false;
+		return super.CanFire();
+	}
 }
 
 modded class WeaponManager
@@ -389,8 +439,8 @@ modded class WeaponManager
 	{
 		if (wpn && wpn.AF_IsLocked())
 		{
-			// Tell the player holding it, at most every 30 seconds.
-			if (!GetGame().IsDedicatedServer() && m_player && m_player == GetGame().GetPlayer())
+			// Tell the player holding it when they pull the trigger, at most every 30 seconds.
+			if (!GetGame().IsDedicatedServer() && m_player && m_player == GetGame().GetPlayer() && m_player.GetInputController() && m_player.GetInputController().IsAttackButtonDown())
 			{
 				int now = GetGame().GetTime();
 				if (now - s_AFLastLockMessage > 30000)

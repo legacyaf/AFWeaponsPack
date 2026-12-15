@@ -35,34 +35,45 @@ let signingKey: CryptoKey | null | undefined;
 
 async function getSigningKey(): Promise<CryptoKey | null> {
   if (signingKey !== undefined) return signingKey;
+  signingKey = null;
   const pem = Deno.env.get("AF_LICENSE_SIGNING_KEY") ?? "";
   if (!pem.includes("BEGIN PRIVATE KEY")) {
     console.error("AF_LICENSE_SIGNING_KEY missing or not PKCS#8 PEM; answering unsigned AF_OK");
-    signingKey = null;
     return null;
   }
-  const b64 = pem.replace(/-----[^-]+-----/g, "").replace(/\s+/g, "");
-  const der = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
-  signingKey = await crypto.subtle.importKey(
-    "pkcs8",
-    der,
-    { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" },
-    false,
-    ["sign"],
-  );
+  try {
+    const b64 = pem.replace(/-----[^-]+-----/g, "").replace(/\s+/g, "");
+    const der = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+    signingKey = await crypto.subtle.importKey(
+      "pkcs8",
+      der,
+      { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" },
+      false,
+      ["sign"],
+    );
+  } catch (e) {
+    console.error("AF_LICENSE_SIGNING_KEY could not be loaded; answering unsigned AF_OK", e);
+  }
   return signingKey;
 }
 
+// A licensed server always gets AF_OK: if signing fails for any reason the answer is plain "AF_OK"
+// (old and new mods both accept it; the new mod just cannot keep it for restarts).
 async function okAnswer(port: number): Promise<string> {
-  const key = await getSigningKey();
-  if (!key) return "AF_OK";
-  const expiry = Math.floor(Date.now() / 60000) + CACHE_MINUTES;
-  const message = `AF_OK;${PRODUCT};${port};${expiry}`;
-  const sig = new Uint8Array(
-    await crypto.subtle.sign("RSASSA-PKCS1-v1_5", key, new TextEncoder().encode(message)),
-  );
-  const hex = Array.from(sig, (b) => b.toString(16).padStart(2, "0")).join("");
-  return `${message};${hex}`;
+  try {
+    const key = await getSigningKey();
+    if (!key) return "AF_OK";
+    const expiry = Math.floor(Date.now() / 60000) + CACHE_MINUTES;
+    const message = `AF_OK;${PRODUCT};${port};${expiry}`;
+    const sig = new Uint8Array(
+      await crypto.subtle.sign("RSASSA-PKCS1-v1_5", key, new TextEncoder().encode(message)),
+    );
+    const hex = Array.from(sig, (b) => b.toString(16).padStart(2, "0")).join("");
+    return `${message};${hex}`;
+  } catch (e) {
+    console.error("signing failed; answering unsigned AF_OK", e);
+    return "AF_OK";
+  }
 }
 
 Deno.serve(async (req) => {
@@ -72,8 +83,12 @@ Deno.serve(async (req) => {
     const port = Number.parseInt(portText, 10);
     // Supabase puts the real caller first in x-forwarded-for.
     const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim();
-    if (!ip || !/^[0-9]{1,5}$/.test(portText) || port < 1 || port > 65535) {
+    if (!/^[0-9]{1,5}$/.test(portText) || port < 1 || port > 65535) {
       return text("AF_DENIED");
+    }
+    if (!ip) {
+      console.error("no caller IP in x-forwarded-for");
+      return text("AF_ERROR", 503);
     }
     const supabase = createClient(
       Deno.env.get("SUPABASE_URL")!,
